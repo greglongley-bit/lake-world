@@ -17,5 +17,5 @@ for lab,drop in(('all actions',()),('without walking',('MoveTo',))):
         rng.shuffle(rs);i2,ht,hi=parts(list(zip(rs,as_)))
         for k,v in enumerate((i2/ht,i2/hi,i2/math.sqrt(ht*hi))):mx[k]=max(mx[k],v)
     print('%s: n=%d residents=%d actions=%d | I=%.3f bits, H(actions)=%.3f, H(residents)=%.3f'%(lab,len(P),len({r for r,a in P}),len({a for r,a in P}),I,Ht,Hi))
-    for nm,o,m in zip(('divided by entropy of actions (used in the paper)','divided by entropy of residents','divided by geometric mean'),obs,mx):
+    for nm,o,m in zip(('divided by entropy of actions','divided by entropy of residents (main figure in the paper)','divided by geometric mean'),obs,mx):
         print('   %-52s %.3f   highest of 5,000 shuffles %.4f'%(nm,o,m))
