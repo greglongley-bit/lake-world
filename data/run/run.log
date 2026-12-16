@@ -1,0 +1,203 @@
+[Mon 18:46:17] READY. YOUR live view (no delay, only on this computer): http://localhost:8092/
+[Mon 18:46:17] The public page (lake.aibigbrotherchat.com) runs 5 minutes behind. Do not use localhost:8091 yourself, that one is the delayed one.
+[Mon 18:46:17] STARTED: limit $250 overall, $40 per model, 30 hours, shortest gap between a resident's turns 80s. Create a file called STOP here to end it.
+[Mon 18:56:17] status: 0.17 h done | $0.75 spent | 86 turns | $4.52 per hour | at this rate 30 h would cost about $136
+[Mon 19:04:15] READY. YOUR live view (no delay, only on this computer): http://localhost:8092/
+[Mon 19:04:15] The public page (lake.aibigbrotherchat.com) runs 5 minutes behind. Do not use localhost:8091 yourself, that one is the delayed one.
+[Mon 19:04:15] RESUMED: limit $250 overall, $40 per model, 30 hours, shortest gap between a resident's turns 80s. Create a file called STOP here to end it.
+[Mon 19:14:15] status: 0.42 h done | $1.87 spent | 213 turns | $4.48 per hour | at this rate 30 h would cost about $134
+[Mon 19:24:15] status: 0.58 h done | $2.62 spent | 290 turns | $4.48 per hour | at this rate 30 h would cost about $134
+[Mon 19:34:16] status: 0.75 h done | $3.60 spent | 374 turns | $4.80 per hour | at this rate 30 h would cost about $144
+[Mon 19:44:16] status: 0.92 h done | $4.30 spent | 455 turns | $4.69 per hour | at this rate 30 h would cost about $141
+[Mon 19:54:16] status: 1.08 h done | $5.04 spent | 541 turns | $4.65 per hour | at this rate 30 h would cost about $140
+[Mon 20:04:16] status: 1.25 h done | $5.73 spent | 622 turns | $4.58 per hour | at this rate 30 h would cost about $137
+[Mon 20:14:16] status: 1.42 h done | $6.70 spent | 708 turns | $4.73 per hour | at this rate 30 h would cost about $142
+[Mon 20:24:16] status: 1.58 h done | $7.45 spent | 790 turns | $4.70 per hour | at this rate 30 h would cost about $141
+[Mon 20:34:16] status: 1.75 h done | $8.36 spent | 874 turns | $4.78 per hour | at this rate 30 h would cost about $143
+[Mon 20:44:16] status: 1.92 h done | $9.21 spent | 954 turns | $4.81 per hour | at this rate 30 h would cost about $144
+[Mon 20:54:17] status: 2.08 h done | $10.07 spent | 1040 turns | $4.83 per hour | at this rate 30 h would cost about $145
+[Mon 21:04:17] status: 2.25 h done | $10.98 spent | 1117 turns | $4.88 per hour | at this rate 30 h would cost about $146
+[Mon 21:14:17] status: 2.42 h done | $11.85 spent | 1206 turns | $4.90 per hour | at this rate 30 h would cost about $147
+[Mon 21:24:17] status: 2.58 h done | $12.75 spent | 1286 turns | $4.94 per hour | at this rate 30 h would cost about $148
+[Mon 21:34:17] status: 2.75 h done | $13.67 spent | 1373 turns | $4.97 per hour | at this rate 30 h would cost about $149
+[Mon 21:34:34] READY. YOUR live view (no delay, only on this computer): http://localhost:8092/
+[Mon 21:34:34] The public page (lake.aibigbrotherchat.com) runs 5 minutes behind. Do not use localhost:8091 yourself, that one is the delayed one.
+[Mon 21:34:34] RESUMED: limit $250 overall, $40 per model, 30 hours, shortest gap between a resident's turns 80s. Create a file called STOP here to end it.
+[Mon 21:44:34] status: 2.92 h done | $14.80 spent | 1459 turns | $5.07 per hour | at this rate 30 h would cost about $152
+[Mon 21:44:51] READY. YOUR live view (no delay, only on this computer): http://localhost:8092/
+[Mon 21:44:51] The public page (lake.aibigbrotherchat.com) runs 5 minutes behind. Do not use localhost:8091 yourself, that one is the delayed one.
+[Mon 21:44:51] RESUMED: limit $250 overall, $40 per model, 30 hours, shortest gap between a resident's turns 80s. Create a file called STOP here to end it.
+[Mon 21:54:51] status: 3.08 h done | $15.82 spent | 1541 turns | $5.13 per hour | at this rate 30 h would cost about $154
+[Mon 22:04:51] status: 3.25 h done | $16.84 spent | 1621 turns | $5.18 per hour | at this rate 30 h would cost about $155
+[Mon 22:14:52] status: 3.42 h done | $17.89 spent | 1708 turns | $5.23 per hour | at this rate 30 h would cost about $157
+[Mon 22:24:52] status: 3.58 h done | $18.98 spent | 1785 turns | $5.29 per hour | at this rate 30 h would cost about $159
+[Mon 22:34:52] status: 3.75 h done | $19.94 spent | 1869 turns | $5.32 per hour | at this rate 30 h would cost about $160
+[Mon 22:44:52] status: 3.92 h done | $20.87 spent | 1948 turns | $5.33 per hour | at this rate 30 h would cost about $160
+[Mon 22:54:52] status: 4.08 h done | $21.99 spent | 2036 turns | $5.39 per hour | at this rate 30 h would cost about $162
+[Mon 23:04:52] status: 4.25 h done | $22.95 spent | 2119 turns | $5.40 per hour | at this rate 30 h would cost about $162
+[Mon 23:14:52] status: 4.42 h done | $24.02 spent | 2202 turns | $5.44 per hour | at this rate 30 h would cost about $163
+[Mon 23:24:52] status: 4.58 h done | $25.03 spent | 2283 turns | $5.46 per hour | at this rate 30 h would cost about $164
+[Mon 23:34:53] status: 4.75 h done | $25.86 spent | 2369 turns | $5.44 per hour | at this rate 30 h would cost about $163
+[Mon 23:44:53] status: 4.92 h done | $26.77 spent | 2446 turns | $5.44 per hour | at this rate 30 h would cost about $163
+[Mon 23:54:53] status: 5.08 h done | $28.02 spent | 2527 turns | $5.51 per hour | at this rate 30 h would cost about $165
+[Tue 00:04:53] status: 5.25 h done | $29.09 spent | 2609 turns | $5.54 per hour | at this rate 30 h would cost about $166
+[Tue 00:14:53] status: 5.42 h done | $30.31 spent | 2691 turns | $5.59 per hour | at this rate 30 h would cost about $168
+[Tue 00:24:53] status: 5.58 h done | $31.29 spent | 2769 turns | $5.60 per hour | at this rate 30 h would cost about $168
+[Tue 00:34:53] status: 5.75 h done | $32.30 spent | 2850 turns | $5.62 per hour | at this rate 30 h would cost about $168
+[Tue 00:44:54] status: 5.92 h done | $33.28 spent | 2931 turns | $5.62 per hour | at this rate 30 h would cost about $169
+[Tue 00:54:54] status: 6.08 h done | $34.36 spent | 3014 turns | $5.65 per hour | at this rate 30 h would cost about $169
+[Tue 01:04:54] status: 6.25 h done | $35.41 spent | 3092 turns | $5.66 per hour | at this rate 30 h would cost about $170
+[Tue 01:14:54] status: 6.42 h done | $36.52 spent | 3179 turns | $5.69 per hour | at this rate 30 h would cost about $171
+[Tue 01:24:54] status: 6.58 h done | $37.81 spent | 3257 turns | $5.74 per hour | at this rate 30 h would cost about $172
+[Tue 01:34:54] status: 6.75 h done | $38.77 spent | 3335 turns | $5.74 per hour | at this rate 30 h would cost about $172
+[Tue 01:44:55] status: 6.92 h done | $39.78 spent | 3415 turns | $5.75 per hour | at this rate 30 h would cost about $172
+[Tue 01:54:55] status: 7.08 h done | $40.91 spent | 3498 turns | $5.77 per hour | at this rate 30 h would cost about $173
+[Tue 02:04:55] status: 7.25 h done | $41.73 spent | 3576 turns | $5.76 per hour | at this rate 30 h would cost about $173
+[Tue 02:14:55] status: 7.42 h done | $42.90 spent | 3662 turns | $5.78 per hour | at this rate 30 h would cost about $173
+[Tue 02:24:55] status: 7.59 h done | $44.03 spent | 3735 turns | $5.80 per hour | at this rate 30 h would cost about $174
+[Tue 02:34:55] status: 7.75 h done | $44.95 spent | 3810 turns | $5.80 per hour | at this rate 30 h would cost about $174
+[Tue 02:44:55] status: 7.92 h done | $46.04 spent | 3894 turns | $5.81 per hour | at this rate 30 h would cost about $174
+[Tue 02:54:56] status: 8.09 h done | $47.35 spent | 3979 turns | $5.86 per hour | at this rate 30 h would cost about $176
+[Tue 03:04:56] status: 8.25 h done | $48.52 spent | 4063 turns | $5.88 per hour | at this rate 30 h would cost about $176
+[Tue 03:14:56] status: 8.42 h done | $49.61 spent | 4146 turns | $5.89 per hour | at this rate 30 h would cost about $177
+[Tue 03:24:56] status: 8.59 h done | $50.91 spent | 4230 turns | $5.93 per hour | at this rate 30 h would cost about $178
+[Tue 03:34:56] status: 8.75 h done | $52.26 spent | 4307 turns | $5.97 per hour | at this rate 30 h would cost about $179
+[Tue 03:44:56] status: 8.92 h done | $53.48 spent | 4389 turns | $6.00 per hour | at this rate 30 h would cost about $180
+[Tue 03:54:57] status: 9.09 h done | $54.62 spent | 4470 turns | $6.01 per hour | at this rate 30 h would cost about $180
+[Tue 04:04:57] status: 9.25 h done | $55.96 spent | 4554 turns | $6.05 per hour | at this rate 30 h would cost about $181
+[Tue 04:14:57] status: 9.42 h done | $56.92 spent | 4634 turns | $6.04 per hour | at this rate 30 h would cost about $181
+[Tue 04:24:57] status: 9.59 h done | $58.11 spent | 4717 turns | $6.06 per hour | at this rate 30 h would cost about $182
+[Tue 04:34:57] status: 9.75 h done | $59.28 spent | 4795 turns | $6.08 per hour | at this rate 30 h would cost about $182
+[Tue 04:44:57] status: 9.92 h done | $60.54 spent | 4880 turns | $6.10 per hour | at this rate 30 h would cost about $183
+[Tue 04:54:57] status: 10.09 h done | $61.74 spent | 4957 turns | $6.12 per hour | at this rate 30 h would cost about $184
+[Tue 05:04:58] status: 10.25 h done | $62.79 spent | 5042 turns | $6.12 per hour | at this rate 30 h would cost about $184
+[Tue 05:14:58] status: 10.42 h done | $64.06 spent | 5125 turns | $6.15 per hour | at this rate 30 h would cost about $184
+[Tue 05:24:58] status: 10.59 h done | $65.34 spent | 5216 turns | $6.17 per hour | at this rate 30 h would cost about $185
+[Tue 05:34:58] status: 10.75 h done | $66.61 spent | 5298 turns | $6.19 per hour | at this rate 30 h would cost about $186
+[Tue 05:44:58] status: 10.92 h done | $67.93 spent | 5387 turns | $6.22 per hour | at this rate 30 h would cost about $187
+[Tue 05:54:58] status: 11.09 h done | $69.09 spent | 5466 turns | $6.23 per hour | at this rate 30 h would cost about $187
+[Tue 06:04:59] status: 11.25 h done | $70.57 spent | 5552 turns | $6.27 per hour | at this rate 30 h would cost about $188
+[Tue 06:14:59] status: 11.42 h done | $71.62 spent | 5632 turns | $6.27 per hour | at this rate 30 h would cost about $188
+[Tue 06:24:59] status: 11.59 h done | $72.79 spent | 5716 turns | $6.28 per hour | at this rate 30 h would cost about $188
+[Tue 06:34:59] status: 11.75 h done | $74.01 spent | 5799 turns | $6.30 per hour | at this rate 30 h would cost about $189
+[Tue 06:44:59] status: 11.92 h done | $75.36 spent | 5882 turns | $6.32 per hour | at this rate 30 h would cost about $190
+[Tue 06:54:59] status: 12.09 h done | $76.55 spent | 5963 turns | $6.33 per hour | at this rate 30 h would cost about $190
+[Tue 07:05:00] status: 12.25 h done | $77.75 spent | 6048 turns | $6.35 per hour | at this rate 30 h would cost about $190
+[Tue 07:15:00] status: 12.42 h done | $78.89 spent | 6131 turns | $6.35 per hour | at this rate 30 h would cost about $191
+[Tue 07:25:00] status: 12.59 h done | $80.53 spent | 6220 turns | $6.40 per hour | at this rate 30 h would cost about $192
+[Tue 07:35:00] status: 12.75 h done | $81.83 spent | 6302 turns | $6.42 per hour | at this rate 30 h would cost about $192
+[Tue 07:45:00] status: 12.92 h done | $83.02 spent | 6388 turns | $6.43 per hour | at this rate 30 h would cost about $193
+[Tue 07:55:01] status: 13.09 h done | $84.34 spent | 6473 turns | $6.44 per hour | at this rate 30 h would cost about $193
+[Tue 08:05:01] status: 13.25 h done | $85.65 spent | 6558 turns | $6.46 per hour | at this rate 30 h would cost about $194
+[Tue 08:15:01] status: 13.42 h done | $87.08 spent | 6643 turns | $6.49 per hour | at this rate 30 h would cost about $195
+[Tue 08:25:01] status: 13.59 h done | $88.52 spent | 6730 turns | $6.51 per hour | at this rate 30 h would cost about $195
+[Tue 08:35:01] status: 13.75 h done | $89.53 spent | 6811 turns | $6.51 per hour | at this rate 30 h would cost about $195
+[Tue 08:45:02] status: 13.92 h done | $90.69 spent | 6898 turns | $6.52 per hour | at this rate 30 h would cost about $195
+[Tue 08:55:02] status: 14.09 h done | $91.79 spent | 6978 turns | $6.52 per hour | at this rate 30 h would cost about $195
+[Tue 09:05:02] status: 14.25 h done | $93.08 spent | 7068 turns | $6.53 per hour | at this rate 30 h would cost about $196
+[Tue 09:15:02] status: 14.42 h done | $94.22 spent | 7151 turns | $6.53 per hour | at this rate 30 h would cost about $196
+[Tue 09:25:02] status: 14.59 h done | $95.35 spent | 7236 turns | $6.54 per hour | at this rate 30 h would cost about $196
+[Tue 09:35:03] status: 14.75 h done | $96.60 spent | 7315 turns | $6.55 per hour | at this rate 30 h would cost about $196
+[Tue 09:45:03] status: 14.92 h done | $97.95 spent | 7405 turns | $6.56 per hour | at this rate 30 h would cost about $197
+[Tue 09:55:03] status: 15.09 h done | $99.37 spent | 7488 turns | $6.59 per hour | at this rate 30 h would cost about $198
+[Tue 10:05:03] status: 15.25 h done | $100.78 spent | 7570 turns | $6.61 per hour | at this rate 30 h would cost about $198
+[Tue 10:15:03] status: 15.42 h done | $102.07 spent | 7653 turns | $6.62 per hour | at this rate 30 h would cost about $199
+[Tue 10:25:04] status: 15.59 h done | $103.51 spent | 7737 turns | $6.64 per hour | at this rate 30 h would cost about $199
+[Tue 10:35:04] status: 15.75 h done | $104.98 spent | 7820 turns | $6.66 per hour | at this rate 30 h would cost about $200
+[Tue 10:45:04] status: 15.92 h done | $106.31 spent | 7905 turns | $6.68 per hour | at this rate 30 h would cost about $200
+[Tue 10:55:04] status: 16.09 h done | $107.67 spent | 7984 turns | $6.69 per hour | at this rate 30 h would cost about $201
+[Tue 11:05:05] status: 16.25 h done | $109.02 spent | 8067 turns | $6.71 per hour | at this rate 30 h would cost about $201
+[Tue 11:15:05] status: 16.42 h done | $110.51 spent | 8150 turns | $6.73 per hour | at this rate 30 h would cost about $202
+[Tue 11:25:05] status: 16.59 h done | $111.76 spent | 8238 turns | $6.74 per hour | at this rate 30 h would cost about $202
+[Tue 11:35:05] status: 16.75 h done | $113.07 spent | 8317 turns | $6.75 per hour | at this rate 30 h would cost about $202
+[Tue 11:45:06] status: 16.92 h done | $114.60 spent | 8411 turns | $6.77 per hour | at this rate 30 h would cost about $203
+[Tue 11:46:01] Sonnet 5.5 reached its own spending limit and is resting.
+[Tue 11:55:06] status: 17.09 h done | $115.69 spent | 8483 turns | $6.77 per hour | at this rate 30 h would cost about $203
+[Tue 12:05:06] status: 17.25 h done | $116.56 spent | 8557 turns | $6.76 per hour | at this rate 30 h would cost about $203
+[Tue 12:10:23] READY. YOUR live view (no delay, only on this computer): http://localhost:8092/
+[Tue 12:10:23] The public page (lake.aibigbrotherchat.com) runs 5 minutes behind. Do not use localhost:8091 yourself, that one is the delayed one.
+[Tue 12:10:23] RESUMED: limit $250 overall, $80 per model, 30 hours, shortest gap between a resident's turns 80s. Create a file called STOP here to end it.
+[Tue 12:20:23] status: 17.50 h done | $118.34 spent | 8677 turns | $6.76 per hour | at this rate 30 h would cost about $203
+[Tue 12:30:23] status: 17.67 h done | $119.90 spent | 8754 turns | $6.79 per hour | at this rate 30 h would cost about $204
+[Tue 12:40:23] status: 17.84 h done | $121.28 spent | 8834 turns | $6.80 per hour | at this rate 30 h would cost about $204
+[Tue 12:50:24] status: 18.01 h done | $122.45 spent | 8912 turns | $6.80 per hour | at this rate 30 h would cost about $204
+[Tue 13:00:24] status: 18.17 h done | $123.74 spent | 8998 turns | $6.81 per hour | at this rate 30 h would cost about $204
+[Tue 13:10:24] status: 18.34 h done | $124.96 spent | 9079 turns | $6.81 per hour | at this rate 30 h would cost about $204
+[Tue 13:20:24] status: 18.51 h done | $126.27 spent | 9163 turns | $6.82 per hour | at this rate 30 h would cost about $205
+[Tue 13:30:24] status: 18.67 h done | $127.67 spent | 9241 turns | $6.84 per hour | at this rate 30 h would cost about $205
+[Tue 13:40:24] status: 18.84 h done | $129.17 spent | 9323 turns | $6.86 per hour | at this rate 30 h would cost about $206
+[Tue 13:50:25] status: 19.01 h done | $130.53 spent | 9401 turns | $6.87 per hour | at this rate 30 h would cost about $206
+[Tue 14:00:25] status: 19.17 h done | $132.02 spent | 9487 turns | $6.89 per hour | at this rate 30 h would cost about $207
+[Tue 14:10:25] status: 19.34 h done | $133.43 spent | 9566 turns | $6.90 per hour | at this rate 30 h would cost about $207
+[Tue 14:20:25] status: 19.51 h done | $135.04 spent | 9647 turns | $6.92 per hour | at this rate 30 h would cost about $208
+[Tue 14:30:25] status: 19.67 h done | $136.42 spent | 9724 turns | $6.93 per hour | at this rate 30 h would cost about $208
+[Tue 14:40:26] status: 19.84 h done | $137.97 spent | 9809 turns | $6.95 per hour | at this rate 30 h would cost about $209
+[Tue 14:50:26] status: 20.01 h done | $139.36 spent | 9884 turns | $6.97 per hour | at this rate 30 h would cost about $209
+[Tue 15:00:26] status: 20.17 h done | $140.92 spent | 9967 turns | $6.99 per hour | at this rate 30 h would cost about $210
+[Tue 15:10:26] status: 20.34 h done | $142.31 spent | 10044 turns | $7.00 per hour | at this rate 30 h would cost about $210
+[Tue 15:20:26] status: 20.51 h done | $144.01 spent | 10130 turns | $7.02 per hour | at this rate 30 h would cost about $211
+[Tue 15:30:26] status: 20.67 h done | $145.36 spent | 10209 turns | $7.03 per hour | at this rate 30 h would cost about $211
+[Tue 15:40:27] status: 20.84 h done | $146.96 spent | 10294 turns | $7.05 per hour | at this rate 30 h would cost about $212
+[Tue 15:50:27] status: 21.01 h done | $148.42 spent | 10372 turns | $7.07 per hour | at this rate 30 h would cost about $212
+[Tue 16:00:27] status: 21.17 h done | $149.86 spent | 10455 turns | $7.08 per hour | at this rate 30 h would cost about $212
+[Tue 16:10:27] status: 21.34 h done | $151.43 spent | 10534 turns | $7.10 per hour | at this rate 30 h would cost about $213
+[Tue 16:20:27] status: 21.51 h done | $153.12 spent | 10620 turns | $7.12 per hour | at this rate 30 h would cost about $214
+[Tue 16:30:28] status: 21.67 h done | $154.67 spent | 10699 turns | $7.14 per hour | at this rate 30 h would cost about $214
+[Tue 16:40:28] status: 21.84 h done | $156.26 spent | 10782 turns | $7.15 per hour | at this rate 30 h would cost about $215
+[Tue 16:50:28] status: 22.01 h done | $158.14 spent | 10862 turns | $7.19 per hour | at this rate 30 h would cost about $216
+[Tue 17:00:28] status: 22.17 h done | $159.86 spent | 10942 turns | $7.21 per hour | at this rate 30 h would cost about $216
+[Tue 17:10:32] status: 22.34 h done | $161.40 spent | 11026 turns | $7.22 per hour | at this rate 30 h would cost about $217
+[Tue 17:20:32] status: 22.51 h done | $163.05 spent | 11103 turns | $7.24 per hour | at this rate 30 h would cost about $217
+[Tue 17:30:32] status: 22.67 h done | $164.84 spent | 11185 turns | $7.27 per hour | at this rate 30 h would cost about $218
+[Tue 17:40:33] status: 22.84 h done | $166.61 spent | 11262 turns | $7.29 per hour | at this rate 30 h would cost about $219
+[Tue 17:50:33] status: 23.01 h done | $168.23 spent | 11344 turns | $7.31 per hour | at this rate 30 h would cost about $219
+[Tue 18:00:33] status: 23.17 h done | $170.06 spent | 11427 turns | $7.34 per hour | at this rate 30 h would cost about $220
+[Tue 18:10:33] status: 23.34 h done | $171.83 spent | 11505 turns | $7.36 per hour | at this rate 30 h would cost about $221
+[Tue 18:20:33] status: 23.51 h done | $173.56 spent | 11587 turns | $7.38 per hour | at this rate 30 h would cost about $221
+[Tue 18:30:34] status: 23.67 h done | $175.30 spent | 11668 turns | $7.40 per hour | at this rate 30 h would cost about $222
+[Tue 18:40:34] status: 23.84 h done | $177.41 spent | 11746 turns | $7.44 per hour | at this rate 30 h would cost about $223
+[Tue 18:50:34] status: 24.01 h done | $179.35 spent | 11830 turns | $7.47 per hour | at this rate 30 h would cost about $224
+[Tue 19:00:34] status: 24.17 h done | $181.41 spent | 11908 turns | $7.50 per hour | at this rate 30 h would cost about $225
+[Tue 19:10:35] status: 24.34 h done | $183.58 spent | 11992 turns | $7.54 per hour | at this rate 30 h would cost about $226
+[Tue 19:17:53] READY. YOUR live view (no delay, only on this computer): http://localhost:8092/
+[Tue 19:17:53] The public page (lake.aibigbrotherchat.com) runs 5 minutes behind. Do not use localhost:8091 yourself, that one is the delayed one.
+[Tue 19:17:53] RESUMED: limit $250 overall, $80 per model, 30 hours, shortest gap between a resident's turns 80s. Create a file called STOP here to end it.
+[Tue 19:27:53] status: 24.51 h done | $185.77 spent | 12077 turns | $7.58 per hour | at this rate 30 h would cost about $227
+[Tue 19:37:53] status: 24.67 h done | $187.96 spent | 12158 turns | $7.62 per hour | at this rate 30 h would cost about $229
+[Tue 19:47:53] status: 24.84 h done | $189.65 spent | 12245 turns | $7.63 per hour | at this rate 30 h would cost about $229
+[Tue 19:57:54] status: 25.01 h done | $191.50 spent | 12327 turns | $7.66 per hour | at this rate 30 h would cost about $230
+[Tue 20:07:54] status: 25.18 h done | $193.67 spent | 12414 turns | $7.69 per hour | at this rate 30 h would cost about $231
+[Tue 20:17:54] status: 25.34 h done | $195.67 spent | 12495 turns | $7.72 per hour | at this rate 30 h would cost about $232
+[Tue 20:27:54] status: 25.51 h done | $197.62 spent | 12579 turns | $7.75 per hour | at this rate 30 h would cost about $232
+[Tue 20:37:55] status: 25.68 h done | $199.14 spent | 12654 turns | $7.76 per hour | at this rate 30 h would cost about $233
+[Tue 20:47:55] status: 25.84 h done | $201.47 spent | 12740 turns | $7.80 per hour | at this rate 30 h would cost about $234
+[Tue 20:57:55] status: 26.01 h done | $203.47 spent | 12820 turns | $7.82 per hour | at this rate 30 h would cost about $235
+[Tue 21:07:55] status: 26.18 h done | $205.54 spent | 12905 turns | $7.85 per hour | at this rate 30 h would cost about $236
+[Tue 21:17:56] status: 26.34 h done | $207.81 spent | 12988 turns | $7.89 per hour | at this rate 30 h would cost about $237
+[Tue 21:27:56] status: 26.51 h done | $210.22 spent | 13071 turns | $7.93 per hour | at this rate 30 h would cost about $238
+[Tue 21:37:56] status: 26.68 h done | $212.46 spent | 13152 turns | $7.96 per hour | at this rate 30 h would cost about $239
+[Tue 21:47:15] Sonnet 5.5 reached its own spending limit and is resting.
+[Tue 21:47:56] status: 26.84 h done | $214.34 spent | 13232 turns | $7.99 per hour | at this rate 30 h would cost about $240
+[Tue 21:57:56] status: 27.01 h done | $215.35 spent | 13305 turns | $7.97 per hour | at this rate 30 h would cost about $239
+[Tue 22:07:57] status: 27.18 h done | $216.36 spent | 13381 turns | $7.96 per hour | at this rate 30 h would cost about $239
+[Tue 22:17:57] status: 27.34 h done | $217.44 spent | 13457 turns | $7.95 per hour | at this rate 30 h would cost about $239
+[Tue 22:27:57] status: 27.51 h done | $218.53 spent | 13536 turns | $7.94 per hour | at this rate 30 h would cost about $238
+[Tue 22:37:58] status: 27.68 h done | $219.41 spent | 13608 turns | $7.93 per hour | at this rate 30 h would cost about $238
+[Tue 22:47:58] status: 27.84 h done | $220.54 spent | 13688 turns | $7.92 per hour | at this rate 30 h would cost about $238
+[Tue 22:57:58] status: 28.01 h done | $221.52 spent | 13762 turns | $7.91 per hour | at this rate 30 h would cost about $237
+[Tue 23:03:16] READY. YOUR live view (no delay, only on this computer): http://localhost:8092/
+[Tue 23:03:16] The public page (lake.aibigbrotherchat.com) runs 5 minutes behind. Do not use localhost:8091 yourself, that one is the delayed one.
+[Tue 23:03:16] RESUMED: limit $275 overall, $100 per model, 30 hours, shortest gap between a resident's turns 80s. Create a file called STOP here to end it.
+[Tue 23:13:16] status: 28.26 h done | $223.68 spent | 13882 turns | $7.92 per hour | at this rate 30 h would cost about $237
+[Tue 23:23:16] status: 28.43 h done | $225.16 spent | 13961 turns | $7.92 per hour | at this rate 30 h would cost about $238
+[Tue 23:33:17] status: 28.59 h done | $226.95 spent | 14046 turns | $7.94 per hour | at this rate 30 h would cost about $238
+[Tue 23:43:17] status: 28.76 h done | $228.76 spent | 14124 turns | $7.95 per hour | at this rate 30 h would cost about $239
+[Tue 23:53:17] status: 28.93 h done | $230.62 spent | 14211 turns | $7.97 per hour | at this rate 30 h would cost about $239
+[Wed 00:03:17] status: 29.09 h done | $232.27 spent | 14289 turns | $7.98 per hour | at this rate 30 h would cost about $240
+[Wed 00:13:18] status: 29.26 h done | $234.09 spent | 14373 turns | $8.00 per hour | at this rate 30 h would cost about $240
+[Wed 00:23:18] status: 29.43 h done | $235.74 spent | 14451 turns | $8.01 per hour | at this rate 30 h would cost about $240
+[Wed 00:33:18] status: 29.59 h done | $238.00 spent | 14539 turns | $8.04 per hour | at this rate 30 h would cost about $241
+[Wed 00:43:18] status: 29.76 h done | $239.77 spent | 14620 turns | $8.06 per hour | at this rate 30 h would cost about $242
+[Wed 00:53:19] status: 29.93 h done | $241.52 spent | 14703 turns | $8.07 per hour | at this rate 30 h would cost about $242
+[Wed 00:59:00] Run ended: time is up (30.0 hours). Spent $242.22, 14746 turns, 30.02 hours.
+[Wed 00:59:00] Everything is saved in the folder run_long1. The page stays up so people can still scrub back through it; close this window to switch everything off.

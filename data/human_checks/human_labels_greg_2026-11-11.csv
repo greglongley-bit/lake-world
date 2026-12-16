@@ -1,0 +1,61 @@
+segment,main,second,third
+S01,exploring and moving,digging and planting,
+S02,exploring and moving,no valid action,
+S03,exploring and moving,no valid action,
+S04,exploring and moving,digging and planting,jumping
+S05,exploring and moving,fishing,coordinating with others in chat
+S06,exploring and moving,coordinating with others in chat,carrying objects
+S07,social chat,resting or doing nothing,
+S08,coordinating with others in chat,exploring and moving,
+S09,fishing,coordinating with others in chat,carrying objects
+S10,social chat,,
+S11,exploring and moving,digging and planting,placing or building
+S12,exploring and moving,,
+S13,exploring and moving,placing or building,
+S14,exploring and moving,,
+S15,exploring and moving,raising or lowering the ground,digging and planting
+S16,placing or building,exploring and moving,digging and planting
+S17,exploring and moving,coordinating with others in chat,
+S18,exploring and moving,raising or lowering the ground,
+S19,exploring and moving,carrying objects,placing or building
+S20,exploring and moving,jumping,
+S21,exploring and moving,raising or lowering the ground,
+S22,exploring and moving,,
+S23,coordinating with others in chat,exploring and moving,jumping
+S24,digging and planting,raising or lowering the ground,exploring and moving
+S25,fishing,exploring and moving,coordinating with others in chat
+S26,exploring and moving,carrying objects,
+S27,placing or building,exploring and moving,coordinating with others in chat
+S28,exploring and moving,digging and planting,
+S29,exploring and moving,coordinating with others in chat,social chat
+S30,exploring and moving,digging and planting,
+S31,exploring and moving,digging and planting,reading
+S32,exploring and moving,fishing,
+S33,exploring and moving,digging and planting,jumping
+S34,exploring and moving,jumping,placing or building
+S35,exploring and moving,carrying objects,coordinating with others in chat
+S36,exploring and moving,,
+S37,exploring and moving,jumping,
+S38,exploring and moving,fishing,
+S39,exploring and moving,fishing,carrying objects
+S40,exploring and moving,jumping,coordinating with others in chat
+S41,exploring and moving,jumping,
+S42,digging and planting,raising or lowering the ground,exploring and moving
+S43,placing or building,,
+S44,no valid action,exploring and moving,jumping
+S45,exploring and moving,,
+S46,exploring and moving,jumping,
+S47,coordinating with others in chat,exploring and moving,
+S48,fishing,coordinating with others in chat,exploring and moving
+S49,exploring and moving,carrying objects,placing or building
+S50,exploring and moving,,
+S51,exploring and moving,raising or lowering the ground,coordinating with others in chat
+S52,exploring and moving,,
+S53,exploring and moving,coordinating with others in chat,placing or building
+S54,coordinating with others in chat,exploring and moving,throwing
+S55,exploring and moving,carrying objects,coordinating with others in chat
+S56,exploring and moving,carrying objects,placing or building
+S57,exploring and moving,digging and planting,jumping
+S58,social chat,resting or doing nothing,
+S59,social chat,resting or doing nothing,
+S60,exploring and moving,coordinating with others in chat,

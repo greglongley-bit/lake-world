@@ -1,0 +1,61 @@
+segment,resident,model,code,window_start,turns
+S01,Resident 9,DeepSeek V4 Pro,C,2026-11-10T20:46:19,19
+S02,Resident 12,GLM 5.3,H,2026-11-10T16:16:19,17
+S03,Resident 7,Sonnet 5.5,I,2026-11-10T02:46:19,22
+S04,Resident 3,DeepSeek V4 Flash,D,2026-11-10T09:16:19,23
+S05,Resident 4,Qwen3.8 Flash,A,2026-11-11T00:16:19,21
+S06,Resident 1,Haiku 5.5,B,2026-11-10T19:16:19,22
+S07,Resident 5,Gemini 3.5 Flash-Lite,K,2026-11-10T04:46:19,22
+S08,Resident 2,GPT-6 Luna,G,2026-11-10T21:16:19,23
+S09,Resident 4,Qwen3.8 Flash,A,2026-11-10T18:46:19,15
+S10,Resident 5,Gemini 3.5 Flash-Lite,K,2026-11-10T20:16:19,23
+S11,Resident 3,DeepSeek V4 Flash,D,2026-11-10T09:46:19,20
+S12,Resident 1,Haiku 5.5,B,2026-11-10T11:16:19,23
+S13,Resident 8,GPT-6.1 Sol,L,2026-11-10T07:46:19,22
+S14,Resident 2,GPT-6 Luna,G,2026-11-10T09:16:19,23
+S15,Resident 9,DeepSeek V4 Pro,C,2026-11-10T11:16:19,20
+S16,Resident 8,GPT-6.1 Sol,L,2026-11-10T20:46:19,22
+S17,Resident 6,GLM 5.3 Flash,J,2026-11-10T10:46:19,19
+S18,Resident 10,Qwen3.8 Max,F,2026-11-09T20:46:19,11
+S19,Resident 8,GPT-6.1 Sol,L,2026-11-10T07:16:19,23
+S20,Resident 11,Gemini 3.8 Flash,E,2026-11-10T04:16:19,22
+S21,Resident 7,Sonnet 5.5,I,2026-11-10T23:16:19,23
+S22,Resident 7,Sonnet 5.5,I,2026-11-10T01:46:19,22
+S23,Resident 6,GLM 5.3 Flash,J,2026-11-09T19:16:19,21
+S24,Resident 6,GLM 5.3 Flash,J,2026-11-10T17:46:19,17
+S25,Resident 4,Qwen3.8 Flash,A,2026-11-10T05:46:19,22
+S26,Resident 11,Gemini 3.8 Flash,E,2026-11-11T00:16:19,23
+S27,Resident 12,GLM 5.3,H,2026-11-09T21:46:19,19
+S28,Resident 9,DeepSeek V4 Pro,C,2026-11-10T22:16:19,22
+S29,Resident 5,Gemini 3.5 Flash-Lite,K,2026-11-09T18:46:19,23
+S30,Resident 10,Qwen3.8 Max,F,2026-11-09T23:16:19,13
+S31,Resident 8,GPT-6.1 Sol,L,2026-11-10T04:46:19,22
+S32,Resident 2,GPT-6 Luna,G,2026-11-09T19:46:19,23
+S33,Resident 3,DeepSeek V4 Flash,D,2026-11-10T15:16:19,22
+S34,Resident 1,Haiku 5.5,B,2026-11-09T19:16:19,23
+S35,Resident 11,Gemini 3.8 Flash,E,2026-11-10T21:16:19,23
+S36,Resident 7,Sonnet 5.5,I,2026-11-10T04:16:19,23
+S37,Resident 6,GLM 5.3 Flash,J,2026-11-11T00:46:19,8
+S38,Resident 9,DeepSeek V4 Pro,C,2026-11-10T14:46:19,21
+S39,Resident 4,Qwen3.8 Flash,A,2026-11-10T05:16:19,22
+S40,Resident 2,GPT-6 Luna,G,2026-11-10T22:46:19,22
+S41,Resident 11,Gemini 3.8 Flash,E,2026-11-10T03:46:19,23
+S42,Resident 9,DeepSeek V4 Pro,C,2026-11-10T06:16:19,22
+S43,Resident 10,Qwen3.8 Max,F,2026-11-10T12:46:19,7
+S44,Resident 6,GLM 5.3 Flash,J,2026-11-10T20:16:19,16
+S45,Resident 12,GLM 5.3,H,2026-11-09T23:46:19,16
+S46,Resident 11,Gemini 3.8 Flash,E,2026-11-10T13:16:19,22
+S47,Resident 10,Qwen3.8 Max,F,2026-11-10T15:46:19,9
+S48,Resident 4,Qwen3.8 Flash,A,2026-11-10T08:16:19,20
+S49,Resident 8,GPT-6.1 Sol,L,2026-11-10T14:46:19,23
+S50,Resident 10,Qwen3.8 Max,F,2026-11-10T23:16:19,14
+S51,Resident 2,GPT-6 Luna,G,2026-11-10T00:16:19,23
+S52,Resident 12,GLM 5.3,H,2026-11-10T09:46:19,17
+S53,Resident 1,Haiku 5.5,B,2026-11-09T23:46:19,22
+S54,Resident 3,DeepSeek V4 Flash,D,2026-11-10T01:46:19,19
+S55,Resident 1,Haiku 5.5,B,2026-11-09T22:46:19,22
+S56,Resident 7,Sonnet 5.5,I,2026-11-10T14:46:19,23
+S57,Resident 3,DeepSeek V4 Flash,D,2026-11-10T13:46:19,21
+S58,Resident 5,Gemini 3.5 Flash-Lite,K,2026-11-10T21:46:19,22
+S59,Resident 5,Gemini 3.5 Flash-Lite,K,2026-11-10T23:46:19,22
+S60,Resident 12,GLM 5.3,H,2026-11-10T11:46:19,18

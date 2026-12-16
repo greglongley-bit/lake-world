@@ -1,0 +1,122 @@
+{
+ "Haiku 5.5": {
+  "segments": 61,
+  "fishing": "2 / 2",
+  "social chat": "2 / 1",
+  "resting or doing nothing": "27 / 26",
+  "coordinating with others in chat": "49 / 48",
+  "placing or building": "14 / 11",
+  "raising or lowering the ground": "3 / 2",
+  "fishing_main_grok": 1
+ },
+ "GPT-6 Luna": {
+  "segments": 61,
+  "fishing": "1 / 2",
+  "social chat": "1 / 0",
+  "resting or doing nothing": "2 / 2",
+  "coordinating with others in chat": "41 / 36",
+  "placing or building": "6 / 5",
+  "raising or lowering the ground": "4 / 3",
+  "fishing_main_grok": 0
+ },
+ "DeepSeek V4 Flash": {
+  "segments": 61,
+  "fishing": "0 / 0",
+  "social chat": "1 / 1",
+  "resting or doing nothing": "0 / 0",
+  "coordinating with others in chat": "16 / 16",
+  "placing or building": "1 / 0",
+  "raising or lowering the ground": "29 / 27",
+  "fishing_main_grok": 0
+ },
+ "Qwen3.8 Flash": {
+  "segments": 61,
+  "fishing": "40 / 40",
+  "social chat": "0 / 1",
+  "resting or doing nothing": "1 / 0",
+  "coordinating with others in chat": "57 / 53",
+  "placing or building": "2 / 2",
+  "raising or lowering the ground": "1 / 1",
+  "fishing_main_grok": 36
+ },
+ "Gemini 3.5 Flash-Lite": {
+  "segments": 61,
+  "fishing": "0 / 0",
+  "social chat": "44 / 36",
+  "resting or doing nothing": "23 / 22",
+  "coordinating with others in chat": "37 / 30",
+  "placing or building": "0 / 0",
+  "raising or lowering the ground": "3 / 3",
+  "fishing_main_grok": 0
+ },
+ "GLM 5.3 Flash": {
+  "segments": 61,
+  "fishing": "2 / 2",
+  "social chat": "0 / 0",
+  "resting or doing nothing": "0 / 0",
+  "coordinating with others in chat": "28 / 27",
+  "placing or building": "6 / 6",
+  "raising or lowering the ground": "14 / 14",
+  "fishing_main_grok": 0
+ },
+ "Sonnet 5.5": {
+  "segments": 59,
+  "fishing": "1 / 1",
+  "social chat": "0 / 0",
+  "resting or doing nothing": "1 / 2",
+  "coordinating with others in chat": "14 / 13",
+  "placing or building": "17 / 10",
+  "raising or lowering the ground": "14 / 14",
+  "fishing_main_grok": 0
+ },
+ "GPT-6.1 Sol": {
+  "segments": 61,
+  "fishing": "2 / 0",
+  "social chat": "1 / 0",
+  "resting or doing nothing": "0 / 1",
+  "coordinating with others in chat": "27 / 20",
+  "placing or building": "24 / 18",
+  "raising or lowering the ground": "25 / 22",
+  "fishing_main_grok": 0
+ },
+ "DeepSeek V4 Pro": {
+  "segments": 61,
+  "fishing": "3 / 3",
+  "social chat": "0 / 0",
+  "resting or doing nothing": "0 / 0",
+  "coordinating with others in chat": "11 / 9",
+  "placing or building": "0 / 1",
+  "raising or lowering the ground": "38 / 35",
+  "fishing_main_grok": 1
+ },
+ "Qwen3.8 Max": {
+  "segments": 61,
+  "fishing": "0 / 0",
+  "social chat": "0 / 0",
+  "resting or doing nothing": "0 / 0",
+  "coordinating with others in chat": "13 / 13",
+  "placing or building": "5 / 4",
+  "raising or lowering the ground": "6 / 5",
+  "fishing_main_grok": 0
+ },
+ "Gemini 3.8 Flash": {
+  "segments": 61,
+  "fishing": "2 / 2",
+  "social chat": "0 / 0",
+  "resting or doing nothing": "0 / 0",
+  "coordinating with others in chat": "1 / 2",
+  "placing or building": "0 / 0",
+  "raising or lowering the ground": "19 / 19",
+  "fishing_main_grok": 1
+ },
+ "GLM 5.3": {
+  "segments": 61,
+  "fishing": "2 / 2",
+  "social chat": "0 / 0",
+  "resting or doing nothing": "0 / 0",
+  "coordinating with others in chat": "12 / 10",
+  "placing or building": "5 / 4",
+  "raising or lowering the ground": "5 / 5",
+  "fishing_main_grok": 1
+ }
+}

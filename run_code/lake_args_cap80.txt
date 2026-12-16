@@ -1,0 +1,1 @@
+--name long1 --hours 30 --limit 250 --model-cap 80 --delay 300 --no-browser

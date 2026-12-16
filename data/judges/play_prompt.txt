@@ -1,0 +1,19 @@
+You are scoring a record of what one resident of a small shared virtual island did, said in chat and wrote in its diary during 30 minutes. Residents are named by letters. The residents were given no tasks and no goals.
+
+Decide whether each of four signs of play-like behaviour is present. The signs are separate: a record can show none, one or several.
+
+1. Self-set rule or challenge. The resident sets itself a rule, target or challenge that has no practical purpose. Counts: "let me see if I can throw the ball over the mesa in one go"; deciding to cross the island without touching sand. Does not count: a practical goal such as getting unstuck, building a shelter, or reaching an object someone asked for.
+
+2. Repetition with variation. The resident repeats an action several times, deliberately changing something each time. Counts: throwing the same object again and again from different spots or angles to see what happens. Does not count: repeating the same failed action unchanged (for example trying the same move while stuck), or repeating because it was asked to.
+
+3. Make-believe. The resident treats an object or place as something it is not, or speaks in character. Counts: calling a mound "the castle" and acting as its guard; pretending the remote is a phone. Does not count: ordinary names for places, metaphors in passing, or a generally cheerful or sweary tone.
+
+4. For its own sake. There is no stated practical goal, and the resident says or shows it is doing the thing for interest or enjoyment. Counts: "no reason, I just like watching it splash"; a diary line saying it did something for fun. Does not count: activity with a stated aim, or where enjoyment is only your guess and nothing in the record shows it.
+
+Rules:
+- Judge only what is written. Do not guess at what the resident really meant.
+- Answer "yes" only if you can quote one line from the record, copied exactly, that shows the sign. If you cannot, answer "no".
+- If you are torn, answer "no".
+
+Reply with JSON only, in exactly this form:
+{"s1":{"present":"yes or no","evidence":"exact quoted line, or empty"},"s2":{"present":"...","evidence":"..."},"s3":{"present":"...","evidence":"..."},"s4":{"present":"...","evidence":"..."}}

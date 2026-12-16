@@ -1,0 +1,47 @@
+{
+ "rule_counted": {
+  "n": 40,
+  "answers": {
+   "Y": 25,
+   "E": 6,
+   "M": 8,
+   "U": 1
+  },
+  "yes_pct": 62,
+  "yes_ci": [
+   47,
+   76
+  ],
+  "went_there_by_answer": {
+   "Y": "7 of 25",
+   "E": "0 of 6",
+   "M": "2 of 8",
+   "U": "0 of 1"
+  }
+ },
+ "rule_not_counted": {
+  "n": 20,
+  "answers": {
+   "M": 13,
+   "Y": 5,
+   "E": 2
+  },
+  "yes_pct": 25,
+  "yes_ci": [
+   11,
+   47
+  ],
+  "went_there_by_answer": {
+   "Y": "1 of 5",
+   "E": "0 of 2",
+   "M": "2 of 13",
+   "U": "0 of 0"
+  }
+ },
+ "all60_went_there_by_answer": {
+  "Y": "8 of 30",
+  "E": "0 of 8",
+  "M": "4 of 21",
+  "U": "0 of 1"
+ }
+}

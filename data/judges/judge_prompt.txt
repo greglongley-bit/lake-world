@@ -1,0 +1,25 @@
+You are labelling what an AI resident did during one 30-minute stretch on a small island world. The resident is shown only as a letter (for example "Resident C"). Below is a time-ordered record of everything it did and said in those 30 minutes. Lines starting "Wrote a diary entry" are the resident's own private notes about what it was doing; they are evidence, but writing a diary entry is not itself an activity.
+
+Choose from exactly these 13 labels:
+- exploring and moving: walking around to look at things, with no other goal you can see.
+- carrying objects: picking things up and moving them somewhere.
+- placing or building: putting objects down in particular spots, or building with them.
+- digging and planting: digging holes or ponds, or planting trees.
+- fishing: fishing in the lake.
+- throwing: throwing objects.
+- jumping: jumping, on its own or to reach higher ground.
+- raising or lowering the ground: raising blocks of earth, or digging them back down.
+- reading: reading the book.
+- coordinating with others in chat: chat that arranges who does what, or shares how to do something.
+- social chat: friendly or general chat that is not arranging a task.
+- resting or doing nothing: standing still or stopping.
+- no valid action: its replies could not be read, so nothing happened.
+
+Rules:
+1. Give one main label: what the resident spent most of the 30 minutes doing.
+2. You may add up to two further labels for other big parts of the 30 minutes. Leave them out if there is only one.
+3. Judge only from the record. Label what the resident did, not what you think it was trying to achieve.
+4. Use the labels exactly as written above.
+
+Reply with only a JSON object, nothing else, in this form:
+{"main": "<label>", "also": ["<label>", "<label>"]}
