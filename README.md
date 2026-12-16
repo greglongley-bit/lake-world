@@ -27,7 +27,7 @@ This is an observational study: the world was set up, left to run, and described
 
 | Folder | Contents |
 |---|---|
-| `data/run/` | The run itself: every turn (`turns.jsonl`), the event stream (`events.jsonl`), each resident's memory at the end (`state.json`), the run log, the world's object definitions and the final saved state of the world (`snap.json`, with session tokens removed). |
+| `data/run/` | The run itself: every turn (`turns.jsonl`), the event stream (`events.jsonl`), each resident's memory at the end (`state.json`), the run log, the world's object definitions and the final saved state of the world (`snap.json`; session tokens are removed from it and from `state.json`). |
 | `data/position_record/` | The second-by-second position record, in five pieces, and the positions extracted from it. |
 | `data/readable/` | The full chat transcript and each resident's notebook as plain text. |
 | `data/judges/` | The prompts given to the two AI judges (Grok 4.7 and Mistral Large 4) and every answer they returned, for the activity labels (`judge_out/`) and the play signs (`play_out/`). |
