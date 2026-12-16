@@ -1,4 +1,6 @@
 """K3. Classify every stuck episode: was the resident standing in a ground tile that had been raised (and by whom)?"""
+# Corrected 16th Dec 2026 (research log note AB): the world's verdict on an action is now read one second before the
+# resident's next turn. It was read 15 s after the request, which for slow models picked up the previous action's verdict.
 import json,pickle,bisect,datetime,ast,math,re,collections as C
 B='../run_long1_FINAL_BACKUP/'
 st=pickle.load(open('tracks.pkl','rb'));T0=datetime.datetime.utcfromtimestamp(st['t0']/1000)
@@ -9,7 +11,7 @@ for l in open(B+'turns.jsonl'):
     if isinstance(d,str):
         try:d=ast.literal_eval(d)
         except Exception:d={}
-    turns.append(dict(r=int(x['name'].split()[1]),m=x['label'],s=(datetime.datetime.fromisoformat(x['wall'])-T0).total_seconds(),ok=bool(x.get('parsed')),a=x.get('action'),d=d or {}))
+    turns.append(dict(r=int(x['name'].split()[1]),m=x['label'],s=(datetime.datetime.fromisoformat(x['wall'])-T0).total_seconds(),ok=bool(x.get('parsed')),a=x.get('action'),d=d or {},lat=float(x.get('latency') or 0)))
 M={x['r']:x['m'] for x in turns};by=C.defaultdict(list)
 for x in turns:by[x['r']].append(x)
 tile=lambda v:int(2*math.floor(v/2)+1)
@@ -23,7 +25,7 @@ for r in by:
             try:tx,tz=tile(float(p[0])),tile(float(p[2]))
             except Exception:continue
             nxt=L[i+1]['s'] if i+1<len(L) else x['s']+80
-            j=bisect.bisect_left(TS[r],min(x['s']+15,nxt-1));res=TR[r][min(j,len(TR[r])-1)][5] or ''
+            j=bisect.bisect_left(TS[r],nxt-1);res=TR[r][min(j,len(TR[r])-1)][5] or ''
             m=re.search(r'now (\d+) high',res)
             if m and res.startswith(x['a']):hist[(tx,tz)].append((x['s'],int(m.group(1)),r))
             elif 'pond' in res.lower() or res.startswith('FilledPond'):hist[(tx,tz)].append((x['s'],0,r))
@@ -71,7 +73,7 @@ rest=[]
 for m in re.finditer(r'\[(\w{3}) (\d\d):(\d\d):(\d\d)\] READY',rl):
     day={'Mon':9,'Tue':10,'Wed':11}[m.group(1)];rest.append((datetime.datetime(2026,11,day,int(m.group(2)),int(m.group(3)),int(m.group(4)))-T0).total_seconds())
 print('\nworld (re)starts during run:',[(T0+datetime.timedelta(seconds=s)).strftime('%a %H:%M') for s in rest])
-nb=C.Counter();endr=0;startr=0;n=0;hrs=0;hrs_boxed=0
+nb=C.Counter();endr=0;startr=0;start0=0;n=0;hrs=0;hrs_boxed=0
 for r,s0,s1,cls,hmax,y in rows:
     if not cls.startswith('tile never'):continue
     n+=1;hrs+=s1-s0
@@ -79,6 +81,6 @@ for r,s0,s1,cls,hmax,y in rows:
     k=sum(1 for dx,dz in itertools.product((-2,0,2),repeat=2) if (dx or dz) and height((t[0]+dx,t[1]+dz),s0+300)[0]>0)
     nb[k]+=1
     if k>=6:hrs_boxed+=s1-s0
-    endr+=any(abs(s1-q)<=180 for q in rest);startr+=any(0<=s0-q<=300 for q in rest)
+    endr+=any(abs(s1-q)<=180 for q in rest[1:]);startr+=any(0<=s0-q<=300 for q in rest[1:]);start0+=(0<=s0-rest[0]<=300)
 print('flat-ground episodes:',n,'hours %.1f'%(hrs/3600),'| raised neighbouring tiles (of 8) at onset:',dict(sorted(nb.items())),'| hours with 6+ neighbours raised: %.1f'%(hrs_boxed/3600))
-print('episodes ending within 3 min of a world restart:',endr,'| starting within 5 min after one:',startr)
+print('episodes ending within 3 min of a world restart:',endr,'| starting within 5 min after a restart:',startr,'| starting within 5 min of the start of the run (not a restart):',start0)

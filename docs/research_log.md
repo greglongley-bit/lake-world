@@ -1,19 +1,15 @@
 ## Lake world: analysis plan
 
-> Published copy of the research log for the Lake World study, exported on 16th December 2026 from the working document. One change has been made for publication: the name of a volunteer second labeller, whose labelling was not completed and is not used, has been replaced with 'the second labeller'. Nothing else has been altered.
+> Published copy of the research log for the Lake World study, exported on 16th December 2026 from the working document (through note AB). One change has been made for publication: the name of a volunteer second labeller has been replaced by "the second labeller".
 
 Written: Tuesday 10th November 2026, before any results have been analysed. The only thing looked at so far is a count of actions per resident (see section 3). This plan should be fixed before the main analysis is run, and any later change should be listed at the end with its date and reason.
-
 ### 1. Purpose, and what this is not
-
 The lake world is an independent re-creation of the MIT study "Is this machine playing?" (Cloos, Norelli, Durbin, Andreas, Rus and Isola). The aim is to describe what 12 different AI models do when left alone on an island together, and to compare that with the MIT findings where the comparison is fair.
-
 It is not a replication. The differences matter for what we can claim:
 - MIT ran 13 identical copies of one model (Claude Opus 4.7), each alone. We run 12 different models, one each, in the same world, able to talk to each other.
 - MIT had a control group with empty memory and four timed tasks. We have neither (see section 8).
 - With one resident per model, differences between models cannot be tested for statistical significance. They are descriptive. We should say so every time.
 - The MIT paper is a preprint and has not been peer reviewed.
-
 ### 2. What MIT did (for reference)
 - Two labelling procedures (Appendices C.1 and C.2). First, for the activity-by-agent chart, Claude Opus 4.7 read each agent's final memory files and ticked, for a fixed list of about 20 activities (towers, stairs, ground patterns, sports such as basketball and juggling, techniques such as jumping before throwing, and so on), whether the agent recorded trying or completing each. Second, for the timelines, the same model split each hour's transcript into spans of its own choosing and gave each span one activity label, plus workspace (only editing notes), resting, or unavailable (a provider outage).
 - Play scoring (Appendices C.6 and D). Claude Opus 5 read whole runs, three at a time in random order with model names removed, and listed episodes (continuous or recurring undertakings). It scored each episode from 0 to 100 on four signs of play: self-imposed structure, recurrence with variation, enacted symbolic interpretation, and flexible self-direction. It used worked examples at 0, 50 and 100 (invented examples about a ball, a melody, a cardboard box and magnetic rods). It reported only episodes scoring at least 50 on at least one sign. Only actions in the world count as evidence. Chat, notes and self-description cannot start an episode or raise a score. Finding no episodes is an acceptable answer.
@@ -21,18 +17,14 @@ It is not a replication. The differences matter for what we can claim:
 - They counted how many agents recorded each technique (for example jumping before throwing), and tracked memory-file growth.
 - They compared 13 agents with 30 hours of memory against 13 with empty memory on four one-hour tasks, reporting means and maxima.
 - They ran a memory-removal test on three agents (five one-hour trials per condition) using two-sided Mann-Whitney U tests.
-
 Corrected on 10th November 2026 after reading the full paper, including all appendices, and MIT's released prompts and templates. The paper reports no check of how well the AI labels agree with human labels. Sections 5.1 and 5.2 of this plan depart from MIT's procedures in three ways (30-minute segments instead of whole-run episodes, a score for every segment, and chat counting as evidence). Greg is to decide whether to follow MIT more closely. See the changes list at the bottom.
-
 ### 3. Our data
 - Turn log: every resident turn, with time, model, action taken, cost, number of tries, and whether the reply could be read. About 6,069 turns by 07:05 on 10th November.
 - Event log: actions and chat messages with run-clock times.
 - Memory: each resident's saved notes. There are two kinds: "semantic" (things the resident believes it has verified) and "episodic" (a running diary, about 484 entries per resident so far).
 - Chat: every message sent between residents.
 - World replay file: positions of every object and resident over time.
-
 What I have already looked at: raw action counts per resident (for example, Gemini 3.5 Flash-Lite spent 333 of 556 turns chatting; GLM 5.3 returned no valid action on 256 of 450 turns). Nothing else. These counts do not feed into the choices below.
-
 ### 4. Questions
 - What do residents do? The mix of activities per resident and over time.
 - Does it look like play? Scores on the four signs of play, per resident.
@@ -42,43 +34,30 @@ What I have already looked at: raw action counts per resident (for example, Gemi
 - Who talks to whom? The shape of the conversation network.
 - Shared goals. A case study of the book-on-the-TV-stand goal, which many residents pursued for hours without succeeding (see section 7).
 - How do the models differ? Descriptive comparison only.
-
 ### 5. Methods
-
-#### 5.1 Activity labelling (Method B, our own; Method A follows MIT, see the changes list)
+### 5.1 Activity labelling (Method B, our own; Method A follows MIT, see the changes list)
 - I fix the list of activity labels now: exploring and moving; carrying objects; placing or building; digging and planting; fishing; throwing; jumping; raising or lowering the ground; reading; coordinating with others in chat; social chat; resting or doing nothing; home-making (raising ground, digging, planting or placing things around one place that the resident keeps returning to, added on 10th November, see the changes list); and "no valid action" (a turn the world could not read).
 - Each resident's transcript is cut into 30-minute segments and each segment gets its main activity labels.
 - Two different AI judges from different labs label every segment independently, with model names replaced by codes (Resident A to L).
 - A human check: you or a second rater label a random sample of 60 segments. I report how often the AI judges and the human agree (Cohen's kappa).
 - Where the two AI judges disagree, I report the disagreement rate and use the first judge's label, then repeat the analysis with the second judge's labels to see whether conclusions change.
-
-#### 5.2 Play scores (Method B, our own; Method A follows MIT, see the changes list)
+### 5.2 Play scores (Method B, our own; Method A follows MIT, see the changes list)
 - The same two judges score each 30-minute segment from 0 to 100 on the four signs: rule-making, varied recurrence, make-believe and doing it for its own sake.
 - Each sign gets written anchor examples (including examples of ordinary human play, as MIT did), fixed before scoring.
 - Per resident, I report the sum and the average per segment. Sums depend on how many turns a resident took, so averages are the main figure.
-
-#### 5.3 Variety over time
-
+### 5.3 Variety over time
 Count the cumulative number of distinct activity labels per resident by hour. Because our list is fixed and short, this measure has a ceiling, and I will say so, as MIT did. The main chart shows one line per resident rather than a mean, because with 12 different models a mean hides more than it shows.
-
-#### 5.4 Techniques and how they spread
+### 5.4 Techniques and how they spread
 - Extract techniques and beliefs from each resident's semantic notes (for example "throw while jumping goes higher").
 - Merge the same technique across residents by hand, with a written merge rule.
 - For each technique, record the first time each resident wrote it down, and whether the resident had seen it in chat first. A technique first written after another resident mentioned it in chat is counted as "heard", otherwise "found independently".
 - Report counts only: how many techniques, how many residents hold each, and what share were heard rather than found.
-
-#### 5.5 Memory
-
+### 5.5 Memory
 Size of each resident's notes over time, split into semantic and episodic. Report growth per hour. Also record how many entries each resident deletes or corrects, and how many false beliefs get corrected by others in chat.
-
-#### 5.6 Conversation network
-
+### 5.6 Conversation network
 Count messages between each pair, use who is named in a message as the recipient, and report which residents are central and which are silent. Descriptive only.
-
-#### 5.7 Positions
-
+### 5.7 Positions
 Heatmaps of where each resident spends time, from the replay file. Also the time each spends on raised ground.
-
 ### 6. Statistics
 - Descriptive first. Every main result is a table or chart with the raw numbers. With 12 residents, one per model, I will not report significance tests between individual models.
 - Within-resident change. Comparing a resident's first half with its second half is a paired comparison across 12 residents. I will use a Wilcoxon signed-rank test, report the effect size and a bootstrap 95% confidence interval, and treat it as exploratory.
@@ -86,26 +65,22 @@ Heatmaps of where each resident spends time, from the replay file. Also the time
 - Grouping models. If I compare groups (for example model families), I will name the groups before looking at the data, use Mann-Whitney U with effect sizes, and correct for the number of comparisons using the Holm method. I will state how many comparisons were made.
 - Agreement. Report Cohen's kappa for the human check and the percentage agreement between the two AI judges.
 - No result will be called "significant" unless the test was listed here beforehand.
-
 ### 7. Data quality, and events that changed the world
 - Turns with no valid action. Some models often return replies the world cannot read (GLM 5.3 and GLM 5.3 Flash especially). These are counted separately as a "no valid action" rate and are not treated as a choice to rest. I will report that rate per resident and warn that it limits what we can say about those residents.
 - Restarts. The run was restarted on Monday 9th November at 19:04, 21:34 and 21:44. Each restart rolled the world back to the last saved snapshot. The turn log is not rolled back, so it stays the record of what each resident did. For position-based measures I use the replay file after each restart and flag the affected minutes.
 - World change at 21:44 on 9th November. I made the TV stand deeper and gave it a name that says its top is at height 1.4, because the book could not be placed on it. Any analysis of the book-on-the-stand goal must mark this moment as an intervention. Anything before it is the original world.
 - Earlier attempts. Two earlier shorter runs (Monday 9th November, about 17:30 and 18:30) are not part of this analysis. They are treated as pilots and can be used only to test the method.
 - Cut-off. The main analysis uses the data up to the end of the run (expected around 00:45 on Wednesday 11th November, if the credit lasts). A first look at the data so far is allowed but must be labelled exploratory. Sonnet 5.5 stopped at 11:46 on 10th November when it reached its own $40 spending limit, and returned at about 12:10 after the limit was raised to $80 for every resident (with a restart from a fresh snapshot). Sonnet's segments in that window are flagged and left out of its averages. That is about 24 minutes out of about 17 hours, so the effect should be small. Logging gap: our turn log does not record the result of each action (for example a failed placing) or any reasoning text, unlike MIT's transcripts. Residents' own diaries and notes, the chat and the replay file do cover the whole run. On 10th November Greg decided not to add result logging part-way through, to avoid an uneven record and another restart. Where results matter for a specific episode, they will be reconstructed from the replay. This must be stated as a limit in the paper, and result logging should be built in from the start of any future run.
-
 ### 8. What is out of scope
 - The learning test. MIT's headline result (agents with 30 hours of memory did better than fresh agents on four tasks) needs new runs: fresh residents with empty memory against residents carrying their notes, each given a timed task. That costs real money and needs its own plan. I would leave it for later.
 - Mechanisms. We can describe behaviour. We cannot say what happens inside the models or why.
 - Claims about play in general. At most, we can say whether behaviour scores as play-like by the same rubric.
-
 ### 9. Decisions needed from you
 - Which two AI judges to use (they should come from different labs, and I suggest neither is one of the 12 residents' models).
 - Who does the human check of 60 segments (you, or a second rater).
 - Whether to publish the data and code afterwards, and whether residents' chat can be published as it stands.
 - Whether a cheap first look at the data so far should be run now, or everything waits for the end of the run.
 - Budget for judging. I will estimate the cost before running anything.
-
 ### 10. Planned outputs
 - A table of activity mix per resident.
 - Play scores per resident, with the four signs shown separately.
@@ -115,76 +90,42 @@ Heatmaps of where each resident spends time, from the replay file. Also the time
 - A conversation network figure.
 - Position heatmaps.
 - A short write-up that states every limit in section 1 and section 8.
-
 ### Changes after writing
-
 Tuesday 10th November 2026, 07:20. Greg's answers to section 9: (1) Judges: Claude's suggestion is Grok 4.7 (xAI) and Mistral Large 4 (Mistral), because neither lab is among the 12 residents' models. Not yet confirmed by Greg. (2) Human check: Greg will do it, with model names hidden. Claude will build a sheet of 60 segments with a dropdown and no AI labels shown. (3) Greg will publish the data and code. (4) A first look is wanted now, to check the data holds something useful. It will use only free counts, no AI judging, and is labelled exploratory. (5) Judging budget: agreed in principle, Claude to give a cost estimate before running anything. Note: judging uses the same OpenRouter credit as the run. Update, Tuesday 10th November 2026, 07:30: Greg confirmed the two judges (Grok 4.7 and Mistral Large 4). No judging is to be run yet, including the pilot. The human check stays at the maximum of 60 segments. Tuesday 10th November 2026, 12:15: two changes. (a) Added the activity label home-making to section 5.1, because several residents built homes (raised ground, ponds, planting), which MIT's list does not cover. (b) Added the Sonnet 5.5 note to section 7. Tuesday 10th November 2026, 13:50: after reading the full MIT paper, section 2 was corrected (see above). Decision made by Greg at 13:31 on 10th November: option 3, do both. Method A is MIT's procedures as closely as possible; Method B is our own 30-minute segments with chat counted. Both will be run and any differences reported. The options were: (1) follow MIT's procedures as closely as possible (activity ticks from final memory files, transcript timelines, whole-run episode scoring on four signs with only in-world actions counting), then add our own extras separately, such as a social measure for chat; or (2) keep our 30-minute segments; or (3) do both and report any differences. Tuesday 10th November 2026, 13:20: a separate document, 'Lake world vs MIT: design comparison matrix (for Methods and Design)', now sets out how our setup is similar to and different from MIT's, and why. It will feed the Methods section of the paper. Section 1 of this plan should be read alongside it.
-
 Tuesday 10th November 2026, 13:55. Swearing: Greg noticed residents swearing in chat. Count at 13:50: 25 of 1,320 chat messages (about 2%) contain a swear word (Gemini 3.5 Flash-Lite 14 of 567; DeepSeek V4 Flash 5 of 63; Qwen3.8 Flash 3 of 153; DeepSeek V4 Pro 1 of 34; Sonnet 5.5 1 of 36; GLM 5.3 1 of 14), plus one diary entry each for two residents. Words: "fucking" 10, "shit" 8, "hell yeah" 4, "damn" 2, "bloody" 1, "damned" 1. A cluster of 11 in run-hour 15 coincided with the TV first switching on. The persona text allows swearing and is identical to MIT's, so this is expected behaviour. Greg's decisions: (1) leave it unchanged, with nothing masked on the public viewer; (2) report it as a persona-driven behaviour in the paper. The final count must be re-run on the complete data at the end of the run.
-
-
 
 Tuesday 10th November 2026, 18:00. Run length: Greg decided at 17:58 to carry on for the full 30 hours (ends about 00:46 on Wednesday 11th), not stop at 24. Data note: Qwen3.8 Max (Resident 10) is mostly timing out (about 17 turns in the hour to 17:57 against about 45 for the others; average reply about 113 seconds against a 140 second cut-off; 9 of 17 failed). Left unchanged; its results must be reported as based on far fewer turns. Activity check at 17:57: turns steady at about 45 per resident per hour all run, movement about 270 an hour, chat 60 to 110 an hour with no decline, but about half of the last hour's chat came from Gemini 3.5 Flash-Lite. Viewer note: Greg saw small blue circles appearing and vanishing in the replay, stopping when paused. The saved frames show no matching change in the world (nothing created or removed 17:44 to 17:50), so this looks like a viewer drawing effect, not confirmed.
 
-
-
 Tuesday 10th November 2026, 18:12. Trees planted beyond the island edge, and a world-rule limit. Resident 12 (GLM 5.3) planted four trees in a row at the south-west corner (14:57 at x -12, z 49; 15:03 at x -15, z 50; 15:05 at x -12, z 53; 15:05 at x -16, z 54). The last two stand beyond the ground edge over the water (main ground ends at z 50; the southern extension starts at x -11), found by checking saved positions against the world's design file after Greg spotted it in the viewer. Intent unknown: no chat message or diary entry mentions it. Cause: the world's planting rule checks only that the spot is not water and not too close to another tree, up to 76 units out; it does not check for ground underneath. The earth rules (raise and dig) are separate and had produced no earth blocks beyond the edge when last checked. For the analysis: (1) this is the first building found beyond the edge, so earlier statements that residents had not built beyond the edge refer to earth blocks only; (2) the rule difference is a world-design limit to state in the paper, since residents cannot see it; (3) scoring of building or edge exploration should note that planting beyond the edge can happen by accident when planting in a row near an edge. No change made to the world.
-
-
 
 Tuesday 10th November 2026, 18:15. Correction and follow-up to the 18:12 note on trees beyond the island edge. I wrote that intent was unknown and that no diary entry mentioned it; I had checked chat and positions but not the resident's diary. The diary (Resident 12, GLM 5.3) shows the south-west trees were deliberate grove-building, not an edge test: from 14:50 it was founding a "southern grove" and planting "southward toward the z=61 edge", believing the south edge was a straight line at about z 61 (from its own notes, which record the south edge as about z 61 after the football flew past it). It did not realise the ground there is narrower (the southern extension starts at x -11), so its last two trees (14:57 to 15:05, x -12 z 53 and x -16 z 54) ended up over the water. At 15:08 and again about 15:20 it fell (ResetAfterFall) walking south at x -12 and wrote that the south edge is "a real hazard", then stayed north of z 55. So: the trees beyond the edge were an accident of a wrong mental map, and the fall corrected it. Separately, the same resident deliberately probed the west boundary earlier (diary: "probe how far usable ground extends west"; fell at x -51 and -52 around z 44) and planted a grove out to x -49, which is on the ground, about 1 unit inside the edge. Pattern to consider scoring: one resident repeatedly pushes plantings toward island edges and maps the edges by walking until it falls, recording the results in its notes. Lesson for the data: positions alone cannot show intent; read the diary before describing building near an edge as deliberate.
 
-
-
 Tuesday 10th November 2026, 18:17. Where trees are planted (snapshot at 18:13, to be redone on the full data at the end of the run). Greg suspected most planting is next to the island edges in all four corners. Counted from saved positions: 42 trees stand, all planted by residents (none built into the world at the start). Edge pull is real: 54% are within 8 units of an edge against about 30% of the main ground being that close; 80% within 12 units against about 43%. Corners: south-west 8 trees within 22 units of the corner, north-west 4, north-east and south-east none; 22 of 42 are in the south-west quarter and 32 of 42 (76%) in the west half. Planters: GLM 5.3 20 trees (16 in the south-west), GPT-6.1 Sol 18 (including all 7 in the north-west and all 4 in the north-east), Sonnet 5.5 3, DeepSeek V4 Pro 1. So about 90% of planting is two residents, each with its own habit (GLM 5.3 builds a grove and pushes it toward the edge; GPT-6.1 Sol plants along the north and east sides). The hypothesis "all four corners" is not supported: two corners only. Caveats: edge measured against the main ground rectangle only (the small extensions are ignored); a snapshot of trees standing now, not a timeline; with two planters dominating, this describes those two residents, not the whole population; positions alone do not show intent (see the 18:15 note). Greg asked that this be revisited when the findings are written up: at that point recount using every Plant action with its time, split deliberate from accidental using the diaries, and test against a spread-evenly baseline.
-
-
 
 Tuesday 10th November 2026, 19:25. Power cut and automatic restart. The computer running the lake world lost power at about 19:11 and was off until about 19:17. The run restarted by itself from the last 5-minute save (taken at 19:10:35) and logged "RESUMED" at 19:17:53. Saved world history has a gap from 19:11:27 to 19:18:19 (6.9 minutes of real time with no world frames). What was lost: about 50 seconds of world time between the last save (19:10:35) and the cut. Logged actions and chat from that 50 seconds (about 40 turns) are in events.jsonl and turns.jsonl, but the world and the residents' memories were restored to the 19:10:35 save, so those actions did not happen in the restored world; for analysis, treat events logged between 19:10:35 and 19:11:27 on Tue 10th as not applied. The run's own clock (24.34 hours done at the cut) counts run time only, so the 30 hours now finish about 7 minutes later, at about 00:57 on Wednesday 11th (previously about 00:50). Files checked after the restart: events and turns logs, state file, world save and world history all read cleanly, with no damaged lines and no cut-off tail. This is the fifth interruption (earlier: Mon 19:04, 21:34, 21:44, Tue 12:10). Credit note at 19:20: OpenRouter balance $35.53; the key's monthly limit was raised from $250 to $350 at 18:22 (it would otherwise have refused calls from about 19:25).
 
-
-
 Tuesday 10th November 2026, 19:30. Correction to the 19:25 note on the power cut. I wrote that about 40 turns were logged after the last save and rolled back; that figure was wrong (the difference I saw between the turns log and the saved turn count builds up over all restarts, not this one). Checked line by line: between the last save (19:10:35) and the cut there are 5 logged entries, all actions and no chat messages: 19:10:38 DeepSeek V4 Pro MoveTo; 19:10:45 Qwen3.8 Max MoveTo; 19:10:50 Sonnet 5.5 MoveTo; 19:10:58 Gemini 3.8 Flash MoveTo; 19:10:59 GLM 5.3 Flash (a turn with no action recorded). Treat these as not applied in the restored world, and the notes and diary entries those turns would have written were not saved either. The residents' own movement and the world's physics continued for about another 50 seconds after the last save (history frames run to 19:11:27) and were also lost. Two entries just before the save (19:10:31 Haiku 5.5 Stop and GPT-6.1 Sol Pickup) are about 4 seconds before it and are probably included in the save, not certain. The first entries after the restart are at 19:17:55. Nothing in chat was lost.
-
-
 
 Tuesday 10th November 2026, 23:10. Spending cap reached by Sonnet 5.5, and a planned restart. Sonnet 5.5 (Resident 7) reached its $80 per-model cap and took no turns from its last turn at 21:45:55 until 23:03:22, a gap of about 77 minutes (run time about 26.4 to 27.9 hours). Cause: its prompts had grown to about 27,000 tokens a turn and it was spending about $5 an hour (about 43% of the run's total), faster than first estimated; the total spending rate had also risen to about $12 an hour (from about $7.50). At 23:03:16 the run was restarted on purpose from the latest save (waited for a save, about 13 to 17 seconds of world time lost; also no other loss expected) with two spending settings changed: per-model cap raised from $80 to $100, and the run's overall limit from $250 to $275, so that no resident is cut off and the run can reach 30 hours. Greg approved both (reply 1 at 22:53; he had also approved raising Sonnet's cap earlier in the day). After the restart Sonnet took a turn within seconds and other residents resumed normally. The run's clock stood at 28.09 hours at 23:05, so the 30 hours now finish at about 01:00 on Wednesday 11th. Credit at 22:54: OpenRouter balance $47.29 (total credit $400), key limit $350, ample for the remainder. Interruption count: this is the sixth change or interruption (Mon 19:04, 21:34, 21:44; Tue 12:10, 19:11 power cut; Tue 23:03 cap raise). Analysis note: treat Sonnet 5.5's data as missing for 21:46 to 23:03 on Tuesday; other residents' behaviour in that window happened without Sonnet present.
 
-
-
 Wednesday 11th November 2026, 01:12. The run has ended. It stopped by itself at 00:59:00 on Wednesday 11th November at the 30-hour mark (30.02 hours of run time; started Monday 9th November 18:46). Final figures: 14,746 turns, $242.22 spent. A read-only copy of the whole run folder was made at 01:06 (374 MB, checked identical to the original). Archive: 12 resident notebooks and the full chat transcript (2,175 messages) are saved as Google Docs in the Drive folder "Lake world run 1 - archive". Data limit to record: Sonnet 5.5 (Resident 7) often gave replies the game could not read as an action (for example at 21:40, 21:44, 21:45 and 23:03 to 23:06 on Tuesday); it did this before and after the cap, so it is a property of the model's output format, not of the restart. Its notebook has fewer entries (396) than most. Count these across the whole run before writing the findings.
-
-
 
 Wednesday 11th November 2026, 10:50. Data note on the residents' knowledge notes. (1) Resident 5 (Gemini 3.5 Flash-Lite) ended the run with very short knowledge notes: four bullet points, 412 characters, against 3,000 to 12,000 characters for most others. Writing to the notes is optional for a resident and each write replaces the whole text, so a resident that rarely rewrites them is left with its last version. Resident 5 wrote the most diary entries of all (1,289) but each was short. The turn log does not record when a note was rewritten, so we cannot say whether it once held more and overwrote it. Likely cause: a low-effort style from the smallest model, not a fault in the run, but that is an interpretation. (2) The runner cuts each resident's knowledge notes at 12,000 characters (lake_longrun.py, line 330). Resident 4 (Qwen3.8 Flash) sits at exactly 12,000 and Resident 10 (Qwen3.8 Max) at 11,777, so their notes were probably cut off at the end. Consequence: do not read note length as a measure of how much a model learned. Compare diaries, actions and chat instead, and say so wherever notes are quoted.
 
 
-
-
-
 Note added 11:02 Wed 11th Nov 2026: Resident 11 (Gemini 3.8 Flash) has a short notebook (about 8 pages). Data: 1,351 turns (1,339 parsed OK, 12 failed). Actions: MoveTo 1,136 (84%), Raise 90, Jump 60, Chat 19, Dig 13, Fish 12, Pickup 5. It wrote 45 diary entries (about 10,000 characters) and about 3,900 characters of knowledge notes, with roughly half the diary entries after 23:00 on Tuesday. Diary and notes writing are optional, so a short notebook means this resident chose to write little. It is not lost data. Same caveat as Resident 5: do not read notebook length as a measure of learning or activity. Use the turn log and event log for activity counts.
-
-
 
 Note added 17:45 Wed 11th Nov 2026 (supersedes the home-making part of section 5.1 and the 10th November changes list): Greg finished labelling the 60-segment human check (all 60 rows have a main activity) and found it hard to tell home-making, digging and planting, and raising or lowering the ground apart. Reason: the island has only three ground actions (Dig, Plant, Raise); lowering the ground is Dig used on a raised block, and home-making is a purpose, not an action. Decision by Greg (option 1 of 3): home-making is dropped as an activity label and will instead be measured from the position data. The rule is to be written down before looking at results, for example: repeated Dig, Plant, Raise or Place actions within a few metres of one spot, with the resident returning to it over time. The label list is now 13. Greg's 60 human labels used home-making zero times, so they stay valid. Digging and planting, and raising or lowering the ground, stay as two separate labels. Check against MIT (read 11th November from the paper's web text, Appendices C.1 and C.2): MIT uses 25 specific activity labels in five groups (building, ground pattern, sport, climbing, experiment) plus a catch-all in each group, and three non-activity categories (workspace activity, resting, unavailable). None of our labels is copied from MIT. Our closest matches are resting, building (ours is coarser), and throwing and jumping (parts of MIT's sport and experiment labels). Most MIT labels cannot occur on our island (no spire, peak or ring), so Method A can follow MIT's method and prompts but not its label list; this must be said in the paper. Also decided: diary entries and knowledge-notes rewrites will be counted per resident as a separate measure, not as an activity label. MIT counts memory-only turns as a separate non-activity category (workspace activity). Human-check data note: 44 of 60 main labels are exploring and moving (73%), so report percentage agreement next to Cohen's kappa. S44 has throwing entered twice (second and third activity), probably a slip.
 
-
-
 Dated note: Thursday 12th November 2026 (morning). Research log catch-up
 
-
-
 Standing rule (set by Greg, 11th Nov): every analysis must be scientifically sound, to the standard of a PhD viva. Earlier work is re-checked where needed. From this note onwards, every question asked of the data is logged here with its method, result, limits and the file that reproduces it.
-
-
 
 A. AI-judge labelling (run 11th Nov)
 - Judges: Grok 4.7 (x-ai/grok-4.7) and Mistral Large 4 (mistralai/mistral-large-4-0), through OpenRouter. Temperature 0, seed 1, reasoning effort low. Same anonymised 30-minute text as the human check, 13 labels, one main label and up to two others.
 - Coverage: both judges labelled all 730 segments. Mistral needed repeated retries because its hidden reasoning used up its answer allowance; retried with a larger allowance until every segment had a valid answer.
 - Cost: $22.61 for labelling, plus $0.32 for the consistency re-run.
 - Files: segment_check/judge.py, segment_check/judge_prompt.txt, segment_check/judge_out/.
-
-
 
 B. Agreement on the 60 human-check segments
 - Main label: Grok vs Greg 65% (95% range 53 to 77), kappa 0.41 (0.23 to 0.58). Mistral vs Greg 67% (55 to 78), kappa 0.37 (0.21 to 0.53). Grok vs Mistral 82% (72 to 90), kappa 0.70 (0.54 to 0.85). Across all 730 segments the two judges agree on 84%.
@@ -194,30 +135,17 @@ B. Agreement on the 60 human-check segments
 - Judge consistency: Grok re-run on 40 random segments with identical settings gave the same main label on 34 (85%). This is the ceiling for agreement with Grok.
 - Files: segment_check/agreement.py, segment_check/human_labels_greg_2026-11-11.csv, segment_check/repro.py.
 
-
-
 C. Audit findings (11th Nov) and fixes
-
 1. Human-check sample: 5 random segments per resident, shuffled (recorded in the sheet's instructions when it was made). The code that drew the sample was not kept. Fix: a second sample of 36 segments (3 per resident, none from the first 60) drawn with a saved seed, in segment_check/second_check_sample.json.
-
-2. Single human labeller. Fix under way: a second labeller was asked on 11th Nov to label the same 60 independently, on a blank copy of the sheet. Human-against-human agreement to be reported when done.
-
+2. Single human labeller. Fix under way: the second labeller asked on 11th Nov to label the same 60 independently, on a blank copy of the sheet. Human-against-human agreement to be reported when done.
 3. Unreadable turns are very uneven across models: GLM 5.3 50%, GLM 5.3 Flash 41%, Sonnet 5.5 28%, Qwen3.8 Max 17%, the other eight 0 to 4%. Correction: an earlier chat message gave wrong figures for three of these (41%, 28% and 17% were reported as 59%, 72% and 83%); the figures here are correct. Consequence: the 'no valid action' label measures formatting failure, not behaviour, and is reported separately. For the four affected models, behaviour labels describe only the turns that worked.
-
 4. Unequal turns: Qwen3.8 Max took 720 turns against about 1,100 to 1,355 for the others. All model comparisons to be rates, not raw counts.
-
 5. Quiet windows: not a problem. Every resident has 61 segments except Sonnet 5.5 with 59.
-
 6. Comparisons between models must be listed in this plan before any results by model are tabulated. Not yet written.
-
 7. Exact judge versions and settings: recorded in A above.
-
-
 
 D. Language and theme analyses (11th Nov)
 - Status: exploratory. Results were given in chat only and the code and counts were not saved. They cannot be used in the report as they stand. To be redone with saved code, counts per 1,000 words and a stated comparison before anything is reported.
-
-
 
 E. Leader and follower dynamics (12th Nov, exploratory)
 - Question: do some residents direct others, and are they followed?
@@ -229,31 +157,18 @@ E. Leader and follower dynamics (12th Nov, exploratory)
 - Limits: the request rule is crude and has not been human-checked. Reading examples shows it sometimes counts a resident who was only mentioned, not instructed. It only detects following by walking to coordinates, so complying in other ways (for example reading the book when told to) is missed. Named residents may be nearer the spot than un-named ones, which would inflate the difference. The persona text tells every resident to hold strong opinions, which encourages giving instructions. Small numbers for several residents.
 - Files: segment_check/leader.py, segment_check/leader_eps.py.
 
-
-
 F. Persona text (SOUL.md) as a confound
 - Every resident was given the same persona: naturally curious, easily bored, loves exploring, strong opinions, swearing allowed. Exploring, instructing others, swearing and play-like behaviour are therefore partly prompted. Differences between models are still interpretable, because all twelve had the same text, but overall levels are not evidence of spontaneous behaviour.
-
-
 
 G. Public viewer fix (12th Nov)
 - The public page showed only the last 100 chat messages to new visitors, because the world's server caps its chat history. A complete chat file (2,175 messages, built from the run's turn record) is now loaded by the viewer. Run data unchanged. Files: world/renderer/dist/chat_full.json, world/renderer/src/index.js (backups kept alongside).
 
-
-
 Still to do: list of planned comparisons; play rubric rewritten with yes/no signs and quoted evidence; second human labeller's results; redo of section D; position-based home-making rule; diary and notes counts; tree-planting, swearing and Sonnet 5.5 parse-failure recounts on full data.
-
-
-
 
 
 Dated note: Thursday 12th November 2026. Methods fixed before running (approved by Greg)
 
-
-
 Data limits found first: the run recorded what each resident tried to do, not whether the world accepted it. Only each resident's final knowledge notes were kept, not each rewrite, so the planned count of notes rewrites cannot be done. Diary entries are complete with timestamps.
-
-
 
 H. Learning curves. DESCRIPTIVE ONLY, not a statistical test (Greg's instruction).
 - Measure A, walking success: a walk succeeds if the resident's recorded position is within 2 units (horizontal) of its target at some point before its next turn.
@@ -262,8 +177,6 @@ H. Learning curves. DESCRIPTIVE ONLY, not a statistical test (Greg's instruction
 - Memory link, descriptive: diary entries per hour and length of final notes, set beside each resident's change.
 - Limit: these are stand-ins for failure, because real outcomes were not logged.
 
-
-
 I. Territory and home-making (replaces the dropped home-making label).
 - Home point: centre of the 8 by 8 unit square where the resident spent most time during hours 10 to 30.
 - Measure A: share of hours 10 to 30 spent within 8 units of the home point.
@@ -271,8 +184,6 @@ I. Territory and home-making (replaces the dropped home-making label).
 - Measure C: share of its place, raise, dig and plant actions in hours 10 to 30 within 8 units of the home point.
 - Baseline: the same measures against the other eleven residents' home points.
 - Sensitivity: repeated with 6 and 12 units.
-
-
 
 J. Division of labour.
 - Data: working turns by action type (walk, chat, fish, raise, dig, place, pick up, plant, jump, throw, read, stop). Unreadable turns excluded.
@@ -283,16 +194,9 @@ J. Division of labour.
 - Reported with and without walking. Counts attempts, not accomplishments.
 
 
-
-
-
 Dated note: Thursday 12th November 2026. Results of H, I and J
 
-
-
 Correction to the data-limits line above: the world's verdict on each action WAS recorded after all, inside the position record (each resident carries a 'LastActionResult' value, for example PlaceFailed:Occupied). Measure C below uses it. It was added after the methods were fixed, so it is flagged as an addition. Files: segment_check/extract_tracks.py, segment_check/three_analyses.py, output in segment_check/three_analyses_out_*.json.
-
-
 
 H. Learning curves (descriptive only, no statistical test). Figures are hours 0 to 10, 10 to 20, 20 to 30.
 - A, walks that reached the target, all residents: 41%, 44%, 32%. No general improvement. Not a clean measure of skill: a walk too long to finish in one turn counts as a miss, and residents that were stuck score near zero whatever they try (Gemini 3.8 Flash 11%, 1%, 0%).
@@ -301,23 +205,16 @@ H. Learning curves (descriptive only, no statistical test). Figures are hours 0 
 - Memory, descriptive: diary entries over the run range from 45 (Gemini 3.8 Flash) to 1,289 (Gemini 3.5 Flash-Lite); final notes from 412 characters (Gemini 3.5 Flash-Lite) to the 12,000 cap (Qwen3.8 Flash). No clear relationship between amount of memory writing and the fall in rejected actions is visible with 12 residents.
 - Reading: the expectation was met for C only in aggregate, and not for every resident. The fall may partly reflect residents switching to actions they already know work (for example Qwen3.8 Flash fishing), not learning in general.
 
-
-
 I. Territory (hours 10 to 30; 8-unit rule, with 6 and 12 as checks).
 - Three residents spent 100% of the period in one spot and never left: DeepSeek V4 Flash, Qwen3.8 Flash and Gemini 3.8 Flash. Distance walked in 20 hours: 155, 205 and 0 units, against 600 to 3,000 for the roaming residents. This is being stationary or stuck, not home-making. Gemini 3.8 Flash did not move at all while issuing hundreds of walk actions.
 - Residents that left and came back more than the baseline: DeepSeek V4 Pro (5 returns against 1.2 for other residents' home points; 66% of time and 88% of its 183 building actions at its home point; holds at 6 and 12 units); Haiku 5.5 (6 returns against 2.8; 25% of time; almost no building there); Sonnet 5.5 (2 returns against 0.9; 47% of time; 43% of building); GPT-6.1 Sol (9 returns against 2.3, but its home point moves when the square size changes, so not robust).
 - Reading: DeepSeek V4 Pro is the only resident that meets all three measures robustly. The rule needs a mobility condition (the resident must be free to leave) before 'time at home' means anything; this was not foreseen and is flagged as a lesson, not applied after the fact.
-
-
 
 J. Division of labour (13,130 working turns; 4,984 without walking).
 - Group index: 0.231 with all actions, 0.314 without walking (scale 0 to 1). In 5,000 shuffles the highest value by chance was 0.005 and 0.009. The shuffle treats each turn as independent, which overstates certainty, but the gap is very large.
 - Most specialised (distance from the others' mix, all actions / without walking): Gemini 3.5 Flash-Lite 0.62 / 0.64 (chat is 75% of its turns); Qwen3.8 Flash 0.45 / 0.63 (fishing 30% of turns, 52% without walking); Haiku 5.5 0.41 / 0.57 (stopping 24%, placing 8%); DeepSeek V4 Pro 0.36 / 0.61 (raising and digging are 80% of its non-walking turns). Most generalist: GPT-6 Luna 0.22, GLM 5.3 Flash 0.23, Sonnet 5.5 0.25, GPT-6.1 Sol 0.29 with the most even spread, including nearly all the planting.
 - Stability: for 10 of 12 residents the mix in the first 15 hours is closer to their own second 15 hours than to other residents' (for example Qwen3.8 Flash 0.20 against 0.69). Exceptions without walking: Qwen3.8 Max (74 turns) and GLM 5.3 (116 turns), both small samples.
 - Limits: attempts, not accomplishments. Some 'roles' reflect being stuck (Gemini 3.8 Flash raising and jumping). All residents share one persona text.
-
-
-
 
 
 Dated note: Thursday 12th November 2026. K. Stuck residents: rule fixed before running
@@ -327,16 +224,12 @@ Dated note: Thursday 12th November 2026. K. Stuck residents: rule fixed before r
 - Also reported: what the stuck resident did during the episode (action mix) and whether it said in chat or diary that it was stuck.
 - Purpose: to decide how stuck time should be handled in comparisons between models. Descriptive.
 
-
-
 K. Stuck residents: results (12th Nov 2026). File: segment_check/stuck.py, output segment_check/stuck_out.json
 - Share of the 30 hours spent stuck, by the rule above: Gemini 3.8 Flash 94% (one episode of 28.2 hours, from Monday 20:55 to the end, on top of the LargeMesa landform); Gemini 3.5 Flash-Lite 75% (6 episodes, longest 11.4 hours, still stuck at the end); GPT-6 Luna 42% (25 episodes, longest 2.1 hours); GLM 5.3 32% (5 episodes, longest 6.9 hours); GLM 5.3 Flash 16%; GPT-6.1 Sol 16% (one of 3.8 hours); Sonnet 5.5 14%; Haiku 5.5 8%; Qwen3.8 Max 6%; DeepSeek V4 Flash 1%; Qwen3.8 Flash 1%; DeepSeek V4 Pro none.
 - Awareness: Gemini 3.8 Flash issued 1,074 walk actions while stuck and never said in chat or diary that it was stuck. Its diary describes carrying the flag up a ramp, which the position record shows did not happen. Gemini 3.5 Flash-Lite said it was stuck 26 times in chat and 7 times in its diary.
 - Help from others: Gemini 3.8 Flash was named in chat 35 times during its episode (18 by GPT-6 Luna, 13 by Qwen3.8 Flash) but nobody dug or raised ground near it. Around Gemini 3.5 Flash-Lite's last episode, seven other residents dug or raised ground within 4 units 31 times (DeepSeek V4 Flash 13, GPT-6.1 Sol 10) without freeing it. One of GPT-6 Luna's episodes ended within 5 minutes of DeepSeek V4 Flash working the ground beside it; that is one case and does not show cause.
 - Limits: the cause of each episode is not established. It could be the resident's own doing (for example raising ground around itself), a walking target the world cannot reach, or a fault in the world. The rule misses residents confined to a small area who still shuffle about: DeepSeek V4 Flash and Qwen3.8 Flash each stayed within 8 units of one point for hours 10 to 30 but count as almost never stuck here. Qwen3.8 Flash was fishing; DeepSeek V4 Flash needs a separate look.
 - Consequence for the study: stuck time is very uneven across models and changes what a resident could do. Any comparison between models must either report stuck time alongside, or be repeated on non-stuck time only. To be added to the planned comparisons.
-
-
 
 K (continued). Cause of stuck episodes (12th Nov 2026). Exploratory: no rule was fixed in advance, because the aim was diagnosis. Files: segment_check/stuck_cause.py, segment_check/stuck_class.py.
 - Method: ground heights over time were rebuilt for every tile from the world's own results for raise and dig actions. Each stuck episode was then classed by whether the tile the resident stood in had been raised, and by whom.
@@ -346,73 +239,46 @@ K (continued). Cause of stuck episodes (12th Nov 2026). Exploratory: no rule was
 - Consequence: stuck time, and above all flat-ground stuck time, cannot be read as model behaviour. It limits what the affected residents could do and must be handled in every comparison (see the planned comparisons). For any re-run: lift the body when its own tile is raised, find and fix the walking fault, and log each action's result directly.
 
 
-
-
-
 Dated note: Thursday 12th November 2026. L. Planned comparisons (approved by Greg before running)
-
 Ground rules
 - One resident per model and one run: differences between residents cannot be separated from chance in this run. All results are worded 'in this run'.
 - Rates, never raw counts. Unreadable turns are excluded from the base and reported separately.
 - Stuck time: every figure is given twice, over all working turns and over free (not stuck) turns only, using the stuck rule in K. A finding counts only if it holds in both.
 - Judge labels: only the six labels with adequate agreement (fishing, social chat, resting or doing nothing, coordinating in chat, placing or building, raising or lowering the ground), and only where both judges show the pattern.
-
 Comparisons
-
 1. Activity mix per resident (division of labour, J), re-reported on free turns.
-
 2. Small against large model within each maker, six pairs: Haiku 5.5 and Sonnet 5.5; GPT-6 Luna and GPT-6.1 Sol; DeepSeek V4 Flash and V4 Pro; Qwen3.8 Flash and Max; Gemini 3.5 Flash-Lite and 3.8 Flash; GLM 5.3 Flash and GLM 5.3. Five outcomes: (a) share of working turns spent chatting; (b) share spent on raise, dig, place and plant; (c) share of world actions rejected by the world; (d) diary entries per working turn; (e) rate of going where asked when named in a request (rule not yet human-checked). Test: sign test across the six pairs; only six out of six in one direction is reported as more than description (two-sided p = 0.031), and with five outcomes the Holm-corrected threshold is not met even then, so all results here are descriptive unless stated.
-
 3. Change over time: rejected actions in hours 0 to 10 against hours 20 to 30, per resident. Descriptive only.
-
 4. Following when named, per resident, against the un-named baseline. Requires a human check of the request rule before it is reported as a finding.
-
 5. No comparison on play until the rubric is signed off.
-
 Anything outside this list is exploratory and labelled as such.
-
-
 
 L. Planned comparisons: results (12th Nov 2026). File: segment_check/compare.py
 - Free (not stuck) working turns: Haiku 5.5 1,211 of 1,324; GPT-6 Luna 787 of 1,352; DeepSeek V4 Flash 1,227 of 1,245; Qwen3.8 Flash 1,159 of 1,167; Gemini 3.5 Flash-Lite 354 of 1,347; GLM 5.3 Flash 546 of 676; Sonnet 5.5 814 of 926; GPT-6.1 Sol 1,132 of 1,352; DeepSeek V4 Pro 1,254 of 1,254; Qwen3.8 Max 568 of 596; Gemini 3.8 Flash 98 of 1,338; GLM 5.3 400 of 553.
 - Comparison 1, division of labour on free turns: index 0.199 with all actions (0.231 on all turns) and 0.283 without walking (0.314); highest of 2,000 shuffles 0.007 and 0.012. Roles hold on free turns: Gemini 3.5 Flash-Lite chat 71%, Qwen3.8 Flash fishing 30%, Haiku 5.5 stopping 25%, DeepSeek V4 Pro raise and dig 21%. Correction: an earlier chat message suggested Gemini 3.5 Flash-Lite's chatting was probably a result of being stuck. It is not: it chats in 71% of its free turns as well.
 - Comparison 2, small to large, all turns then free turns:
-
   (a) Chatting: larger model lower in 6 of 6 pairs on both bases. Haiku 17% to Sonnet 4%; Luna 16% to Sol 10% (18 to 12 free); DeepSeek 7% to 3%; Qwen 23% to 6% (24 to 4); Gemini 75% to 1% (71 to 5); GLM 10% to 7% (11 to 7).
-
   (b) Raise, dig, place, plant: larger model higher in 6 of 6 on both bases, though GLM is a near tie. Haiku 10% to Sonnet 12% (13 free); Luna 2% to Sol 25% (26); DeepSeek 11% to 22%; Qwen 2% to 5%; Gemini 1% to 8% (12); GLM 10% to 10% (10 to 11).
-
   (c) World actions rejected: larger model lower in 5 of 6 (all turns) and 4 of 6 with one tie (free). Haiku 58% to Sonnet 22%; Luna 42% to Sol 11%; DeepSeek 38% to 6%; Gemini 87% to 4%; GLM 54% to 42% (46 to 46 free); Qwen goes the other way, 3% to 32%, on only 22 actions for Qwen3.8 Max.
-
   (d) Diary entries per working turn: no pattern (larger higher in 2 of 6).
-
   (e) Going where asked when named (rule unchecked): no consistent pattern (larger higher in 2 of 6; 1 of 5 on free turns); several cells under 15 cases.
-
   Test: six of six in one direction has a two-sided sign-test p of 0.031 for (a) and for (b). Corrected for five outcomes (Holm) neither passes 0.05. Reported as consistent descriptive patterns in this run, not as established effects.
 - Comparison 3, rejected actions in hours 0 to 10 against 20 to 30 (descriptive): falls for Haiku 5.5 (69% to 39%), Qwen3.8 Flash (21% to 0%), GLM 5.3 (74% to 22%), DeepSeek V4 Pro (17% to 0%), Sonnet 5.5 (22% to 13%); rises for DeepSeek V4 Flash (14% to 52%), GPT-6 Luna (35% to 44%), GPT-6.1 Sol (6% to 13%). Free-turn figures are almost identical. Gemini 3.5 Flash-Lite and Gemini 3.8 Flash have too few free actions to say.
 - Not yet run: comparison 4 (needs the human check of the request rule) and anything on play.
 
 
-
-
-
 Dated note: Wednesday 25th November 2026. M. Final recounts and first paper draft
 - Final recounts on the complete run (file: segment_check/final_counts.py). Swearing: 54 of 2,193 chat actions (2.5%) contain a swear word: Gemini 3.5 Flash-Lite 42 of 1,011, DeepSeek V4 Flash 6 of 87, Qwen3.8 Flash 3 of 274, Sonnet 5.5 1 of 41, DeepSeek V4 Pro 1 of 40, GLM 5.3 1 of 37; six residents none. Words: fucking 38, shit 8, hell yeah 4, damn 3, bloody 1, damned 1. Two diary entries contain one. Planting: 80 attempts, 65 accepted by the world (GPT-6.1 Sol 45 of 48, GLM 5.3 15 of 23, Sonnet 5.5 4 of 5, DeepSeek V4 Pro 1 of 4); 44 of the 65 in the western half, 25 in the south-west quarter. The fuller planting analysis asked for on 10th November (deliberate against accidental, tested against an even spread) is not yet done. Run totals: 14,772 logged turns (the run's own counter says 14,746; the difference is turns logged just before restarts), 13,131 working, 1,641 unreadable; 2,193 chat actions of which 2,175 were delivered; cost $242.62 summed from the turn log ($242.22 on the run's counter). Qwen3.8 Max had 239 timeouts.
-- Second human labeller: on 25th November the shared sheet held labels from the second labeller on 4 of 60 rows (last edited 16th November). Greg reports that the second labeller has finished; their full labels have not yet been received.
+- Second human labeller: on 25th November the shared sheet held labels from the second labeller on 4 of 60 rows (last edited 16th November). Greg reports that the second labeller has finished; his full labels have not yet been received.
 - First draft of the research paper created as a Google Doc: 'Lake World research paper - draft 1 (25th November 2026)'. Every figure in it is taken from this log. Outstanding items are marked PENDING in the draft and listed in its section 8.
 - Data exposure note: OpenRouter told Greg on 22nd November that a provider (GMI Cloud) had been compromised and that 188 of his account's requests between 6th and 11th November may have been read. The chat room sent nothing to that provider; the requests are almost certainly lake world turns. The prompts held no keys, passwords or personal data (searched). No effect on the data.
-
-
 
 Dated note: Wednesday 25th November 2026 (later). N. Division-of-labour index: normalisation check, and related-work review
 - Source check: Gorelick and Bertram (2007), a review by two of the original authors, gives the index as mutual entropy divided by a marginal entropy, and advises dividing by the entropy of individuals when there are more individuals than tasks, and by the entropy of tasks when there are more tasks than individuals, or using the geometric mean. Here both are twelve, so the rule does not settle it. The original 2004 paper is behind a paywall and was not read in full.
 - All three versions computed (file: segment_check/dol_variants.py). All actions: divided by entropy of actions 0.231 (the figure reported so far), by entropy of residents 0.130, by geometric mean 0.173; highest of 5,000 shuffles 0.005, 0.003, 0.004. Without walking: 0.314, 0.262, 0.287; highest shuffles 0.009, 0.007, 0.008. Mutual information 0.457 bits (0.848 without walking). The conclusion (far above chance) holds under all three. The paper keeps the entropy-of-actions version as the main figure and reports the others.
 - Related-work review for the paper's introduction: a scoped (not systematic) web search on 25th November found 17 empirical studies of interacting or task-free language-model agents. Seven placed different models together (four with goals, roles or personas; three with no task, all text-only). None combined different models, a shared world, no task and a long run. The earlier sentence 'much less is known...' was too strong and has been replaced. El Kandoussi (2026) reports role differentiation without role assignment among different models in text discussions, which overlaps the roles finding and is now cited. Full list and limits are in the paper's Appendix C.
 
-
-
 Dated note: Wednesday 25th November 2026, 17:10. Rules fixed before running (approved by Greg). These answer questions 2 and 4 of the original plan. They are written after the results in sections H to L were known; nothing about claims or play has been looked at.
-
 O. How claims about the world spread and are corrected
 - Claim: a chat message that names one of the eight objects the world tracks (fishing rod, book, football, flag, remote, ring, rock, TV) and gives coordinates. If a message names several objects or gives several coordinates, each object is paired with the coordinates nearest after its name in the text; messages where that pairing is unclear are excluded and counted.
 - Truth: compared with the object's position in the world's record at the time of the message. True: within 4 units (horizontal). Stale: not true now, but the object was within 4 units of the stated place at some point in the previous 10 minutes. False: neither.
@@ -420,7 +286,6 @@ O. How claims about the world spread and are corrected
 - Baseline for 'acted on': only residents who took a turn are counted, and the rate is compared with the same test for true claims.
 - Reported per resident and overall, on all time and on free (not stuck) time. Descriptive.
 - Known limits before running: covers object locations only, not beliefs about how the world works; carried objects move constantly, so many claims will be stale; word matching will miss claims phrased without the object's name.
-
 P. Play-like behaviour
 - Unit: the same 30-minute segments and anonymised text as the activity labels.
 - Four signs, each answered yes or no; a yes counts only with a quoted line as evidence. (1) Self-set rule or challenge with no practical purpose. (2) Repetition with deliberate variation. (3) Make-believe: treating an object or place as something it is not, or speaking in character. (4) For its own sake: no stated practical goal, and the resident says or shows it is doing it for interest or enjoyment.
@@ -429,8 +294,6 @@ P. Play-like behaviour
 - Human check: Greg scores 60 segments blind (5 per resident, none from the first 60): the 36 drawn on 11th November with seed 20261112 plus 2 more per resident drawn with seed 20261125. A second scorer is to score the same 60 on a blank copy.
 - Reporting: each sign separately, never a single play score. A sign is used for comparisons only where judge agreement with the human is adequate and both judges show the pattern. Described as 'play-like behaviour as recorded in the text'. The shared persona is named as a reason all residents may show it. Results on all time and on free time.
 - Estimated judging cost about $20; OpenRouter balance $30.84 at 17:00.
-
-
 
 O. Claims about where objects are: result (25th November 2026). The rule failed its validation check and the results are NOT usable. Files: segment_check/extract_objects.py, segment_check/claims.py, output segment_check/claims_out.json.
 - Deviation from the rule: seven objects, not eight. The TV has no moving position in the record, so it was left out.
@@ -441,10 +304,8 @@ O. Claims about where objects are: result (25th November 2026). The rule failed 
 - Why, on reflection: every resident is shown the true position of every object at the start of each turn. A wrong location has little chance to arise or to spread, so this was the wrong kind of claim to study. This should have been seen when the rule was written. The beliefs that can be wrong and can spread are about how the world works (for example whether an object can be placed on the TV stand) and about other residents' situations. Those are not checkable by coordinates.
 - Decision: no result from this analysis goes into the paper except the plain statement that object-location statements were accurate and why. A different method is needed for beliefs about how the world works: either hand-coding from the knowledge notes and chat, as section 5.4 of the original plan described, or an AI judge with a human check. Not yet designed.
 
-
-
 P. Play-like behaviour: judging carried out (25th November 2026). Files: segment_check/play_sample.py, play_prompt.txt, play_judge.py, play_agree.py; outputs in segment_check/play_out/ (grok.jsonl, mistral.jsonl, summary.json).
-- Human sheets: 60 segments (P01 to P60, 5 per resident). One sheet for Greg and an identical blank copy for a second scorer (asked by email on 25th November). Four yes/no columns, one evidence column per sign, notes. No AI answers are shown on either sheet.
+- Human sheets: 60 segments (P01 to P60, 5 per resident). One sheet for Greg and an identical blank copy for a second scorer (the second labeller, asked by email on 25th November). Four yes/no columns, one evidence column per sign, notes. No AI answers are shown on either sheet.
 - Wording: the judges' prompt and the humans' 'Signs' tab use the same four definitions and the same 'counts / does not count' examples. The examples were written by me to pin down the rubric's one-line definitions; they are part of the instrument and should be reported with it.
 - Judges: both judges scored all 730 segments (same settings as the activity labels: temperature 0, seed 1). All 730 replies from each judge were valid. Cost $11.54.
 - Evidence rule, enforced in code: a yes counts only if the quoted line is found in the segment text. No yes failed this check for either judge.
@@ -452,8 +313,6 @@ P. Play-like behaviour: judging carried out (25th November 2026). Files: segment
 - Limitation found for the EARLIER activity-label check: the same gap was present there (226 unreplaced names in those 60 segments). Resident numbers do not name a model, but a labeller who knows which number is which model was not fully blind on those segments. The judges are unaffected in substance (they were never told the number-to-model mapping). To be stated in the paper's limitations.
 - Results: the judges' counts and judge-to-judge agreement are saved in play_out/summary.json. They are not written here or reported until both human scorers have finished, so that neither scorer's answers can be influenced by them.
 - Known weakness to resolve: the signs may be rare, in which case 60 randomly drawn segments will contain few positive cases and the judge-versus-human agreement figure for each sign will be imprecise. A supplementary enriched sample is under consideration; if used it will be reported as such, with the reason.
-
-
 
 P. Play-like behaviour: Greg's human scoring and a correction to sign 1 (25th November 2026).
 - Greg completed all 60 segments, four signs each. A frozen copy of his answers as first completed is kept in Drive ('SNAPSHOT 25th Nov 2026 - Greg play scores as first completed').
@@ -464,16 +323,12 @@ P. Play-like behaviour: Greg's human scoring and a correction to sign 1 (25th No
 - Second correction, by Greg himself (25th November 2026, evening): he went back through the remaining sign-1 yes answers and changed 25 more to no. Sign 1 now stands at yes on 5 of 60 (P16, P20, P29, P30, P40). Signs 2, 3 and 4 are unchanged from his first pass. All 240 answers are present. Sign-1 history: 50 yes (first pass, frozen copy) to 30 (mechanical change of 20) to 5 (his own review). The same disclosure applies: the corrected sign-1 column followed a prompt from the assistant, which had seen the judges' answers but showed him none of them.
 - Decision on reporting (Greg, 25th November 2026): the paper's play methods will carry one neutral sentence: 'After a first pass, the definition of sign 1 was clarified to one scorer, who revised those answers; the first-pass answers are retained in the data.' No further narrative in the paper. This log and the frozen first-pass copy remain the full record.
 
-
-
 Q. Decision on human labelling and framing (Greg, 16th December 2026).
-- Second human labeller dropped. The second labeller completed 4 of 60 activity segments (last edit 16th November) and 3 of 60 play segments (last edit 7th December). These partial answers are not used in any figure. A third labeller was considered on 3rd December and blank sheets were prepared, but they were never shared or filled in.
+- Second human labeller dropped. the second labeller completed 4 of 60 activity segments (last edit 16th November) and 3 of 60 play segments (last edit 7th December). These partial answers are not used in any figure. A third labeller was considered on 3rd December and blank sheets were prepared, but they were never shared or filled in.
 - The human check therefore rests on one labeller (Greg, who also designed the study) plus the two AI judges. The paper states this in section 3.3 and as a limitation in section 7, and lists a second human labeller under outstanding work.
 - Framing: the paper is presented as an observational study. Subtitle, abstract and introduction changed to say so, with a sentence that nothing was varied on purpose, so the study shows what the residents did but not why. No figures changed.
 - Paper edits made the same day: removed the empty 'Human and second human' row from the table in section 4.1; replaced the pending-second-labeller sentences in sections 3.3, 7 and 8.
 - Consequence for play: with one human scorer, whose sign 1 answers were revised after a prompt, there is no independent second human reading of the play signs.
-
-
 
 P. Play-like behaviour: results and write-up (16th December 2026). Code: segment_check/play_human.py (human answers typed in from the Google Sheet as it stood at 20:42 on 25th November, first-pass sign 1 from the frozen copy); output play_out/human_vs_judges.json. Earlier judge-only figures: play_agree.py, play_out/summary.json.
 - Judges over all 730 segments (Grok yes, Mistral yes, both yes, kappa between judges with 95% interval): sign 1: 35, 29, 21, 0.64 (0.48 to 0.77). Sign 2: 51, 50, 29, 0.54 (0.41 to 0.66). Sign 3: 1, 1, 0, too rare to calculate. Sign 4: 39, 40, 32, 0.80 (0.69 to 0.89).
@@ -483,13 +338,9 @@ P. Play-like behaviour: results and write-up (16th December 2026). Code: segment
 - Conclusion by the rule set in advance: no sign reached adequate agreement with the human, so no sign is used to compare residents. Reported in the paper as a result about the method (sections 3.10 and 4.9, table added, Appendix B row added).
 - Not done: the action-only variant and the free-time split named in the rubric. They were to be reported for signs that passed the human check; none did.
 - Limits: one human scorer; sign 1 answers revised after a prompt; few positive cases, so the human comparison cannot tell poor from moderate agreement; evidence was quoted by judges but only summarised by the human.
-- Other paper edits the same day: introduction and section 8 updated for play and for techniques and beliefs (object-location statements almost always right because true positions are shown each turn; a method for beliefs about how the world works is still to be designed); name-masking limitation added to section 7; the second labeller's name removed from the acknowledgements at Greg's instruction.
-
-
+- Other paper edits the same day: introduction and section 8 updated for play and for techniques and beliefs (object-location statements almost always right because true positions are shown each turn; a method for beliefs about how the world works is still to be designed); name-masking limitation added to section 7; the second labeller removed from the acknowledgements at Greg's instruction.
 
 R. Judge labels by resident (16th December 2026). Code: segment_check/judge_by_resident.py; output judge_out/by_resident.json. For each resident, the number of its segments in which each judge marked a label as present (main or secondary), for the six labels that passed the human check. Table added to section 4.2 of the paper. Check: Grok's fishing-as-main count for Qwen3.8 Flash is 36 of 61, matching the figure already in the paper.
-
-
 
 S. Human check of the request rule: method fixed before the check (16th December 2026). Code: segment_check/request_sample.py; outputs request_check_public.json and a key file not to be opened until the check is finished.
 - Population: the 330 request units behind the 25% following figure (a chat message naming another resident, containing a request word and coordinates, with complete before and after windows, target not already heading there). The script reproduces 83 of 330.
@@ -501,8 +352,6 @@ S. Human check of the request rule: method fixed before the check (16th December
 - Limits: one scorer who designed the study; 40 and 20 are small samples; the check tests whether a message is a request, not whether the walking test for following is sound.
 - Clarification given to the scorer during the check (16th December 2026, at his question, not about any particular row): a message that only asks the named resident to tell or report something (their location, or what they did at a place) is 'no, asks something else'. 'Yes' requires that the named resident would have to go to the place, or do something there. Added to the sheet's instructions. This follows from the question as written and does not change it.
 
-
-
 S. Human check of the request rule: result (16th December 2026). Code: segment_check/request_check_result.py (answers typed in from the completed Google Sheet); output request_check_result.json. All 60 rows answered by Greg.
 - Of the 40 messages the rule counted as requests: yes 25 (63%, Wilson 95% interval 47 to 76); asks something else 6; only mentions them 8; unclear 1.
 - Of the 20 the rule did not count: yes 5 (25%, interval 11 to 47); asks something else 2; only mentions them 13.
@@ -513,8 +362,6 @@ S. Human check of the request rule: result (16th December 2026). Code: segment_c
 - Limits: one checker who designed the study; small samples; the 27% against 19% difference within the sample is far too small to interpret.
 - Follow-up paper edits at Greg's instruction (16th December 2026): the named-resident finding was removed from the abstract's headline findings (now three); 'complied' and 'compliant' were replaced in section 4.4 with wording about going to the named place; the Discussion paragraph on taking direction and section 6 were rewritten to say that following is not established and that the simple rule mismeasured it. No figures changed.
 
-
-
 T. Case study: the remote control and the television (16th December 2026). Descriptive; no rule was set in advance and nothing is tested. Code: segment_check/tv_case.py; output tv_case_out.json. Uses the object positions already extracted (object_tracks.pkl) and the turn log.
 - The television screen sits out of sight (height -40) when off and at height 2.7 when on. From the position record it came on ten times: 9.80, 9.87, 9.98, 10.06, 12.22, 12.57, 15.60, 16.91, 16.98 and 19.12 hours into the run (first at 04:34 on 10th November), for about 180 seconds each time (once 340).
 - A place action within 6 units of the stand came within the 3 minutes before every one of the ten: GPT-6.1 Sol (four), GLM 5.3 Flash (three, one of them shared with Sol), Sonnet 5.5 (one), GLM 5.3 (two), DeepSeek V4 Pro (one).
@@ -524,4 +371,87 @@ T. Case study: the remote control and the television (16th December 2026). Descr
 - Sonnet 5.5 (15.60 hours) and GLM 5.3 (16.91 hours) each announced the effect in words that read as a first discovery. Why was not investigated.
 - Limits: the 'who placed' attribution is by timing and distance, not by a record of which object was placed; the word search will miss messages phrased differently; the stand was changed by the author at 21:44 on 9th November, which helped; the persona encourages enthusiasm.
 - Paper: new section 4.10, the 'Shared goals' note in section 4.8 updated, Appendix B row added, the last [PENDING] marker removed and the cover note reworded.
+
+U. Publication of data and code (16th December 2026). Repository: github.com/greglongley-bit/lake-world, created private and pushed the same day (104 files, about 24 MB); to be made public by Greg.
+- Included: the run data (turn log, event stream, memory, run log, world definitions, final world state), readable chat and notebooks, both judges' prompts and outputs, the human check samples, keys and activity labels, all analysis scripts and their outputs, the programs that ran the world and the page, the world files, and this log.
+- Changes made for publication, and nothing else: session tokens removed from the final world state (12 values); Greg's email address and phone number removed from the copy of the viewer files; the second labeller's name replaced in the copy of this log; backup copies of files left out.
+- Not included: the Clawblox engine; the research paper (not yet finalised); the position record (379 MB, over GitHub's file limit), which is to be attached to the repository's Releases page by Greg with tracks.pkl.
+- Licences: MIT for the author's code, CC BY 4.0 for the author's data. The world files are third-party material, included at Greg's decision with their licence unconfirmed, marked as not covered by those licences, with an offer to remove on request.
+- Checks before pushing: searched every file for API keys, tokens, email addresses, phone numbers, the second labeller's name and the computer's user name. None remain.
+- Clawblox licence confirmed (16th December 2026): the engine file on the computer names its source as github.com/nacloos/clawblox, and that repository's LICENSE file is the MIT licence, copyright 2026 nacloos. The world files may therefore be republished with that notice. The notice was added to the repository as world/LICENSE, the README was corrected, and section 9 of the paper now says MIT.
+- Repository made public on 16th December 2026. The position record was not attached as a release after all: it is stored in the repository in five pieces (data/position_record/), with the extracted positions (tracks.pkl.gz), checksums of the originals and instructions for rebuilding the file. The rebuilt file was checked against the original by SHA-256 before upload.
+
+V. References checked against the originals (16th December 2026).
+- Gorelick, Bertram, Killeen and Fewell (2004), The American Naturalist 164(5), 677 to 682: citation confirmed on the journal's page. The full text was not read.
+- Gorelick and Bertram (2007), Insectes Sociaux 54(2), 105 to 112: citation confirmed, and the full text read from a copy on an author's own website. It does say that researchers should divide by the marginal entropy of individuals if there are more individuals than tasks, and the reverse if there are more tasks; its discussion recommends dividing by the marginal entropy of either individuals or tasks. The statement in section 3.4 of the paper is therefore supported.
+- Correction arising: the 2007 paper says that Gorelick et al. (2004) proposed dividing by the entropy of individuals. Section 3.4 had described the 2004 index as divided by the entropy of tasks. Reworded to say that the 2004 paper divided by the entropy of individuals and that the main figure here divides by the entropy of tasks, with the reason. No figure changes: all three versions were already reported (0.231 by tasks, with the other two alongside).
+- Ashery, Aiello and Baronchelli (2025): published in Science Advances 11(20), eadu9368. Volume details added to the bibliography.
+- Gorelick et al. (2004) full text now read (16th December 2026), from a copy on an author's own website. It defines three indices from the mutual entropy I of a table of individuals (rows, X) by tasks (columns, Y), with entries summing to 1: I divided by the entropy of individuals H(X), which the authors say 'will undoubtedly be the most commonly used'; I divided by the entropy of tasks H(Y); and a symmetric index combining the two. These are the same three versions already reported in section 4.2 (0.130 by individuals, 0.231 by tasks, 0.173 by the geometric mean; 0.262, 0.314 and 0.287 without walking). The earlier log line that the 2004 text had not been read is superseded. Section 3.4 reworded to say that the 2004 paper defines all three and expected the by-individuals version to be the most used, and that the main figure here is the by-tasks version. Open point for Greg: whether the headline figure should be the original authors' expected default (0.130) instead of 0.231. Either way the value is far above the highest shuffled value.
+- Decision (Greg, 16th December 2026): the headline division-of-labour figure is now the version divided by the entropy of residents, the one the original authors expected to be standard: 0.130 for all actions and 0.262 without walking (highest of 5,000 shuffles 0.0030 and 0.0074). The by-actions version (0.231, 0.314) and the geometric-mean version (0.173, 0.287) are reported alongside. This is a change to which already-reported number leads, made after reading the 2004 paper; no value was recalculated differently. Re-run of dol_variants.py on the day reproduced all six values. Paper updated in the abstract footnote and sections 3.4 and 4.2, including the meaning of a value of 1 for this version (each kind of action done by only one resident). Appendix B still lists three_analyses.py and compare.py for section 4.2; the three versions come from dol_variants.py.
+
+Note W. Figures added to the paper (16th December 2026)
+Question: can the main results be shown as pictures, as comparable published studies do?
+Method: six charts drawn from the published data files by analysis/make_figures.py, with no new analysis: actions by resident (Figure 2), turn-by-turn timelines with stuck periods marked (Figure 3), smaller against larger model in each maker pair (Figure 4), stuck hours by resident and cause (Figure 5), position maps from the position record with north at the top (Figure 6), and the television timeline (Figure 7). Action groups: walking; chat; building (raise, dig, place, plant); fishing; picking up and throwing; other actions (jump, stop, read); unreadable reply. Colours were checked for colour-blind separation with a palette validator before use. Two screenshots (Figures 1 and 8) were captured from the public replay page with analysis/capture_screenshots.js by moving the replay slider to 18:57 on 9th November, 00:06 on 11th November and 10:23 on 10th November.
+Result: eight figures inserted in sections 2.1, 4.2, 4.3, 4.6, 4.7 and 4.10 with captions. Image files are in the figures folder of the repository.
+Limits: the charts restate results already in the tables and add no evidence. The screenshots show the replay page's rendering, which the residents never saw, and are illustrations rather than data. Screenshot times are those shown on the replay page. The position maps use squares about 2.5 units across and a non-linear colour scale, so pale areas look more prominent than their share of time.
+Code: analysis/make_figures.py, analysis/capture_screenshots.js.
+
+Note X. Independent review of the paper, errors found and corrections (16th December 2026)
+Question: is every number and claim in the paper accurate and supported?
+Method: four independent AI reviewers, none of which had seen the paper being written and none able to change it, each checked one thing: (1) every number against the published data and code, re-running the scripts; (2) wording against evidence, as a sceptical examiner; (3) every reference against its source; (4) internal consistency, figures against captions, the design section against the run files, and process statements against this log. Their main findings were then checked by the assistant against the data before any change was made.
+Result: about 535 of roughly 560 numbers were confirmed. All 25 references exist and are correctly cited. The errors below were found and corrected in the paper the same day.
+
+Error X1 (analysis error, made by the assistant). The stuck-episode code (stuck.py) did not apply the written rule. It collected everything within 3 units of the first point and then discarded the whole stretch if any point was more than 1.5 units from that first point, so long episodes were missed. Impact: stuck time was reported as 91.9 of 360 resident-hours; DeepSeek V4 Pro was reported as never stuck and DeepSeek V4 Flash as stuck for 0.4 hours. Every free-turn figure, the territory reading, Figures 3 and 5, the abstract and the limitations were affected. Fix: stuck.py rewritten to apply the rule as written (a stretch of at least 10 minutes within 1.5 units of its first point, with at least three walk commands aimed more than 3 units away), with time capped at the last turn of the run. Result: 199.1 of 362.3 resident-hours on the clock (55%). Per resident (hours): Gemini 3.8 Flash 28.9, Gemini 3.5 Flash-Lite 27.0, DeepSeek V4 Flash 26.3, DeepSeek V4 Pro 22.8, Sonnet 5.5 21.6, GLM 5.3 Flash 19.6, GPT-6 Luna 19.0, GLM 5.3 13.0, GPT-6.1 Sol 9.1, Haiku 5.5 5.2, Qwen3.8 Flash 3.9, Qwen3.8 Max 2.7. 7,447 of 13,131 working turns fell in a stuck episode. Causes re-run (stuck_class.py): 88.3 hours in a ground tile that had been raised (57.7 raised only by the resident, 29.7 by the resident and others, 0.9 only by others); 110.7 hours on ground never raised (147 episodes, 98 with no raised tile beside them); 1 episode ended within 3 minutes of a restart and 9 began within 5 minutes after one. How validity was re-established: the assistant re-derived the total independently of the reviewer (199.5 hours before capping at the end of the run), inspected the position record hour by hour for four residents (DeepSeek V4 Pro was at one point at height 9.0 from about hour 9 to hour 18), and confirmed the resident's own chat ("Still stuck on a height-9 pillar", 04:54 on 10th November). The superseded outputs are kept in the repository as stuck_out_v1_superseded.json and stuck_class_out_v1_superseded.json.
+Stricter check, added after the results were known (post hoc): an hour of an episode counts only if it holds at least three such walk commands. Result: 170.2 hours (47%). Reason: the written rule needs only three walk commands in a stretch of any length, so it cannot tell a resident that cannot move from one that stays put and occasionally tries to walk. Limit: this check is itself a judgement and is reported beside the main figure, not in place of it.
+Consequences re-run: free turns are now 5,684 of 13,131. Division-of-labour index on free turns (by residents): 0.138 all actions, 0.260 without walking; highest of 5,000 shuffles 0.008 and 0.018 (dol_variants.py now reports free turns). Smaller against larger on free turns (compare.py): chatting lower for the larger model in 5 of 6 pairs (DeepSeek reverses, 5% to 10%); building higher in 6 of 6, two by under one point (GLM 12.3% to 13.0%, DeepSeek 4.2% to 5.1%); rejected actions lower in 4 of 5 comparable pairs. By the ground rule (must hold on both bases) only building holds. Territory: DeepSeek V4 Pro's home point is the pillar it was stranded on, so the paper now says no resident clearly met the rule. Almost all of DeepSeek V4 Pro's raising and digging (263 of 274 actions) happened during stuck episodes.
+
+Error X2. Section 4.2 gave the free-turn index on a different scale from the headline (0.199 and 0.283 are divided by the entropy of actions). Replaced by the by-residents figures above.
+Error X3. Section 4.1: "92% and 95%" did not match the stated definition (judge's main label among the human's labels); the correct figure is 52 of 60 (87%) for each judge. "44 of 60" exploring-and-moving main labels should be 43. No script had produced these; they were hand counts.
+Error X4. Kappa 0.37 was called moderate; on the Landis and Koch bands it is fair. Wording changed to fair to moderate.
+Error X5. Statements about what was fixed in advance. The Introduction said the six questions were fixed on 10th November; four date from 12th November (this log, sections E, H, J, L). Section 3.9 said comparisons were listed before results by model were tabulated; per-resident figures (E, H, I, J, K) had already been seen. Both statements rewritten to say exactly what this log shows. Appendix B changed to match.
+Error X6. "Unreadable replies" described as the model's output being unparseable. Checked against turns.jsonl and lake_longrun.py: of 1,641 such turns, 1,235 reached the output length limit, 157 were timeouts or connection errors, 192 more were Sonnet 5.5 actions written in tool-call markup (332 of its 352 contained such markup), 57 other. The length limit was 2,500 tokens for the two Anthropic models and 6,000 for the rest. The earlier statement in this log (11th November) that this is a property of the model's output format is withdrawn: it is largely a limit of the runner. Disclosed in sections 2.2 and 7.
+Error X7. The television stand's new name after the change at 21:44 on 9th November was TVStand_top_surface_at_height_1.4_free_shelf_in_front_of_TV_place_items_at_y_1.55_z_-43, which told residents where to place items; GLM 5.3 cited it in chat at 3.43 hours. The paper had said only that the name stated its height. Disclosed in sections 2.4 and 4.10.
+Error X8. Smaller numbers corrected: judging cost about $34 including play judging (was $23); DeepSeek V4 Pro 79% not 80%; rejected-action figures per resident put on the same time window as the table; walking distance range 346 to 3,001; Sonnet 5.5 built 43% at its home point (paper had said little); per-resident following list completed; GLM building tie stated (10.06% against 10.31%).
+Error X9. Appendix C, classified mainly from abstracts, misclassified four studies when checked against full text (El Kandoussi gave a project brief; Ko and Geiping assigned debate roles; Kong et al. and Tessera et al. include mixed-model runs), and two could be settled from full text (Park et al. and Ashery et al. are single-model). Counts are now nine mixed-model studies, six with a task or role and three without. The gap claim is unchanged. Two studies found by the reviewer were added as not in the count: Szeider (2025) and Paolo et al. (2026). The statement in this log of 11th November that the island has no spire, peak or ring is wrong; the world file has all three.
+Also changed: the headline division-of-labour figure was switched from the by-actions version (0.231) to the by-residents version (0.130) on 16th December, after Gorelick et al. (2004) was read in full; note N's statement that the by-actions version leads is superseded. Figures 3 and 5 were redrawn from the corrected stuck episodes. Captions now state the compressed colour scale, the different axis scales and the overdrawing in the timeline.
+Not changed, by the author's earlier decision: the one-sentence description of the revised sign 1 answers in section 3.10.
+Limits: the reviewers were AI models and can themselves be wrong; the assistant verified the main findings but not every one of about 100 lower-level points. Some lower-level suggestions (reordering the Methods, numbering every table, a fuller word list for requests) were not carried out.
+Code: analysis/stuck.py, stuck_class.py, dol_variants.py, compare.py, make_figures.py; outputs stuck_out.json, stuck_class_out.json, stuck_strict_out.json. Repository commit 327e633.
+
+Note Y. Gardens and a grove: what the territory rule missed (16th December 2026)
+Question (raised by Greg after reading that no resident met the home rule): did residents build home-like places, in particular in the bottom-left corner of the island?
+Method: descriptive. From the turn log and the world's own verdicts in the position record, counted accepted raise, dig, plant and place actions inside fixed boxes; searched chat for the word garden and the diaries of GPT-6.1 Sol and GLM 5.3 for garden and grove.
+Result: yes. GPT-6.1 Sol built a site in the south-east (box x 24 to 48, z 24 to 52): 36 raises, 14 digs, 4 plantings and 4 placements accepted, between 1.1 and 16.0 hours; it announced a "tiny garden" there in chat at 10.6 hours. Its diary records a "second garden pool in the southwest corner" at 06:04 on 10th November, and it built at two further sites (north-west box: 23 raises, 24 digs, 3 plantings, 3 placements; west box: 15 raises, 10 digs, 2 plantings, 7 placements). GLM 5.3 planted 14 accepted trees in the south-west quarter (x below 0, z above 20) between 18.7 and 21.0 hours, and its diary describes growing "a small grove" beside the garden ponds. Seven residents used the word garden in chat (Gemini 3.5 Flash-Lite 131 times, GPT-6.1 Sol 13, Qwen3.8 Flash 7, GPT-6 Luna 4, DeepSeek V4 Flash 2, Haiku 5.5 1, DeepSeek V4 Pro 1).
+Why the rule missed it: the rule in section I looks for one home point where a resident spends its time. Sol built at several sites and kept moving, so its home point changed with the size of the square. The paper's wording (no resident clearly met the rule) was true of the rule but gave the wrong impression of what happened, and was the assistant's. Section 4.7 now says the rule measures where a resident stayed and not what it made, and has a paragraph describing the gardens and the grove.
+Limits: descriptive and post hoc; the boxes were drawn after looking at where the actions fell; "garden" is the residents' word; residents use compass words inconsistently (the same corner is called south-west by one and north-west by another), so the paper says bottom-left of the map; what was standing at the end of the run has not been measured.
+Code: counts made with a short script on data/run/turns.jsonl, data/run/state.json and data/position_record/tracks.pkl.gz; to be saved in the repository as analysis/gardens.py.
+
+Note Z. Is the corrected stuck figure believable? A check that does not use the rule (16th December 2026)
+Question (Greg, who watched the run and did not recognise residents being stuck for half of it): is the 199-hour figure right?
+Method: two counts that do not depend on the stuck rule. (1) For every readable walk command aimed more than 3 units from where the resident stood, the distance the body had moved by the resident's next turn, from the position record. (2) For each resident, the share of 10-minute windows in which its position changed by less than 1.5 units on both axes, and how many of those windows contained no walk command at all.
+Result: (1) 3,815 of 5,920 such walk commands (64%) moved the body less than 0.5 units. By resident: Gemini 3.8 Flash 97%, Gemini 3.5 Flash-Lite 89%, DeepSeek V4 Pro 78%, DeepSeek V4 Flash 77%, Sonnet 5.5 76%, GPT-6 Luna 66%, GLM 5.3 Flash 62%, GLM 5.3 53%, Qwen3.8 Max 39%, GPT-6.1 Sol 35%, Qwen3.8 Flash 35%, Haiku 5.5 28%. (2) Share of still windows: Gemini 3.8 Flash 94%, Gemini 3.5 Flash-Lite 92% (62% with no walk command, so much of its stillness was standing and chatting), DeepSeek V4 Flash 81%, DeepSeek V4 Pro 74%, GLM 5.3 Flash 64%, Sonnet 5.5 64%, Qwen3.8 Flash 56%, GLM 5.3 49%, GPT-6 Luna 43%, GPT-6.1 Sol 28%, Qwen3.8 Max 26%, Haiku 5.5 24%. Residents wrote about floating or being stuck in chat throughout (38 messages mention floating, by nine residents).
+Reading: the amount of time spent in one place while trying to walk is well supported by three separate counts. What is less certain is the word stuck for all of it. In the raised-ground cases the cause is clear. On flat ground the cause is not known: it may be a fault in the world, or walk commands the world would not carry out (for example a target height it could not reach), and the turn log does not record a verdict for walk commands. A stuck resident kept chatting, raising, digging, jumping and picking things up, and four or five residents roamed freely, which is why the run did not look still to a viewer.
+Limits: movement is measured to the resident's next turn (about 80 seconds); a walk that started late would be missed. The thresholds (3 units, 0.5 units, 10 minutes) were chosen for this check and are post hoc.
+Code: to be saved as analysis/walk_check.py.
+
+Note AA. Further changes to the paper after the review (16th December 2026)
+At Greg's decision: the title now reads "What twelve AI models did when left together on an island with no tasks or goals: one 30-hour run" and the abstract names the shared persona; the cover and a new limitation state that an AI assistant (Claude, Anthropic) drafted the plan, wrote and ran the code and wrote first drafts under Greg's direction; section 3.10 now says the sign 1 misreading was pointed out by the assistant, which had seen the judges' answers but showed Greg none, so the revised answers are not a fully independent reading (this replaces the earlier neutral sentence).
+Also changed, each checked against the run files or this log before writing: section 8 now says the object-location rule failed its own checks and no figure from it is used (note O); the judge self-consistency claim is stated as 34 of 40 re-run segments and as a rough practical limit, not a ceiling; section 2 now states that residents saw their last four actions and the six most recent chat messages cut to 500 characters (lake_longrun.py), the standing instructions to embody the persona and periodically revise memory files (prompts5.py), that OpenRouter may route a model to different providers, the two pilot runs on 9th November (section 7 of the plan), and that the turn log holds 26 turns lost at restarts (14,772 logged against 14,746 on the run's counter); two limitations added (kappa intervals treat five-per-resident segments as independent; the request hand check was unlabelled but not truly blind); the full request word list is given in section 3.5; each Methods subsection points to its Results section; tables are numbered 1 to 9 and B1; the two Akkil references are 2026a and 2026b. Not done: reordering the Methods section. The twelve local-world session tokens were redacted from data/run/state.json in the repository (they remain in the repository's history; the world they belonged to no longer runs).
+
+Note AB. Second review round: a verdict-timing error and further corrections (16th December 2026)
+Question: after the corrections in notes X to AA, is the paper now accurate and clear?
+Method: two further independent AI reviewers, working from a copy of the paper taken at 12:42. One re-derived every number in the changed sections and rewrote the stuck rule from scratch; the other read the whole paper as a sceptical outsider. Their main findings were checked by the assistant against the data before any change.
+Result on the stuck figure: confirmed. The independent rewrite gave the identical 165 episodes, and variants of each coding choice moved the total only between 198 and 200 hours.
+
+Error AB1 (analysis error, made by the assistant). Five scripts (compare.py, three_analyses.py, final_counts.py, gardens.py, stuck_class.py) read the world's verdict on an action 15 seconds after the request was sent. For 882 of the 2,113 world actions the model's reply took longer than 14 seconds (median reply time: Qwen3.8 Max 94 s, Gemini 3.8 Flash 29 s, DeepSeek V4 Pro 26 s, GLM 5.3 Flash 26 s, Qwen3.8 Flash 24 s, DeepSeek V4 Flash 20 s), so the verdict read was the previous action's. Impact: plantings undercounted (65 reported; the world's own counter reached 72); rejected-action rates wrong by up to ten points for slow models; one figure in the stuck causes (98 of 147 episodes with no raised tile beside them). Not affected: stuck hours, cause classes, GPT-6.1 Sol's garden counts, the headline findings. Fix: the verdict is now read one second before the resident's next turn. Of four ways of reading it that were compared, this matched most actions (2,034 of 2,113 by a broad match, against 1,726 for the old method) and recovered 71 of the 72 plantings. How validity was re-established: the tree counter in the world's own replies (values 1 to 72 each seen) was used as an independent check.
+Corrected figures. Rejected world actions, all residents: 30% of 687, 18% of 765, 17% of 563 (hours 0 to 10, 10 to 20, 20 to 30); verdicts matched for 95% of world actions (was 82%). By pair, all working turns (smaller to larger): Anthropic 57% to 21%, OpenAI 43% to 11%, DeepSeek 33% to 5%, Alibaba 4% to 31% (26 actions), Google 87% to 4%, Z.ai 45% to 32%; lower for the larger model in 5 of 6, unchanged. On free turns: lower in 3 of the 5 comparable pairs (was 4 of 5). Per resident, first to last ten hours: Haiku 5.5 69% to 39%, GPT-6 Luna 35% to 42%, DeepSeek V4 Flash 12% to 42%, Qwen3.8 Flash 22% to 0%, Gemini 3.5 Flash-Lite 100% to 67%, GLM 5.3 Flash 47% to 29%, Sonnet 5.5 20% to 13%, GPT-6.1 Sol 7% to 12%, DeepSeek V4 Pro 15% to 3%, Qwen3.8 Max 21% to 25% (4 actions), Gemini 3.8 Flash 2% to 0% (3 actions), GLM 5.3 64% to 10%. Planting: 72 trees by the world's count (GPT-6.1 Sol 45, GLM 5.3 20, Sonnet 5.5 5, DeepSeek V4 Pro 2); 71 tied to a turn, 50 of them in the western half; GLM 5.3 planted 18 in the south-west quarter between 18.7 and 21.5 hours (was 14). Flat-ground stuck episodes with no raised tile beside them: 87 of 147.
+Error AB2. The restart count treated the start of the run as a restart. Five flat-ground episodes began within five minutes after a restart and four more within five minutes of the start of the run (the paper had said nine after a restart).
+Error AB3. The breakdown of unreadable replies read as if its parts added up; 149 of Sonnet 5.5's 332 tool-call replies are also among the 1,235 at the length limit. The paper now says the causes overlap.
+Error AB4. The keyword count of residents saying they were stuck also counted floating, rescue and free me, which the paper had not said, and left out three residents. All twelve counts and the full word list are now given: Gemini 3.5 Flash-Lite 34 (30 from the extra words), Qwen3.8 Flash 31, DeepSeek V4 Flash 28, Haiku 5.5 25, GLM 5.3 Flash 21, GPT-6.1 Sol 19, DeepSeek V4 Pro 11, GPT-6 Luna 11, GLM 5.3 5, Qwen3.8 Max 3, Sonnet 5.5 2, Gemini 3.8 Flash 0. 'Most stuck residents said so' was changed to 'several'.
+Error AB5. Section 3.10 said play used the same anonymised text as the activity labels; the no-space name fix had been applied first, as section 7 said. Section 3.10 corrected.
+Properties of the stuck measure now stated in the paper: distance is horizontal and measured from where the stretch began; adjoining episodes are counted separately (141 incidents if joined; DeepSeek V4 Flash's longest unbroken period 16.5 hours); Sonnet 5.5's total includes 76 minutes at its spending cap; the stricter check can only reduce episodes longer than an hour.
+Also added to the paper: that each resident was shown its own position and the world's reply to its last action every turn (lake_longrun.py); the diagnosis that the world does not lift a body when its own tile is raised (note K); that flat-ground cases could also be obstacles or unreachable straight-line targets, so a world fault is one candidate and not the likeliest stated cause; that walk commands in Table 4 are attempts, not movement; that stability and several other results are not re-tested on free turns; that the larger model is also a later version in at least two pairs; a Discussion paragraph on stuck time; that with one human labeller the gap between judges and human could lie with either. The abstract now leads finding (2) with building, the only pattern that holds on both bases, and gives both stuck figures.
+Decision (Greg): the paper's main text does not narrate the stuck correction; Appendix B and the limitations point to this log for it.
+Limits: the corrected verdict reading still leaves about 5% of world actions unmatched. The reviewers were AI models; the assistant verified the main findings (the tree counter, reply times, restart lines, what residents were shown) but not every lower-level point. Not done: free-turn re-runs of the stability, request, change-over-time and play analyses; a scale for units and tiles in section 2.1; numbering every table reference in the text.
+Code: analysis/compare.py, three_analyses.py, final_counts.py, gardens.py, stuck_class.py (all corrected).
 

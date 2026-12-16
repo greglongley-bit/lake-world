@@ -1,4 +1,6 @@
 """Final recounts on the complete run for the paper: swearing in chat, tree planting, basic run figures."""
+# Corrected 16th Dec 2026 (research log note AB): the world's verdict on an action is now read one second before the
+# resident's next turn. It was read 15 s after the request, which for slow models picked up the previous action's verdict.
 import json,re,pickle,bisect,datetime,ast,collections as C
 B='../run_long1_FINAL_BACKUP/'
 st=pickle.load(open('tracks.pkl','rb'));T0=datetime.datetime.utcfromtimestamp(st['t0']/1000)
@@ -33,7 +35,7 @@ for r in by:
     for i,x in enumerate(L):
         if x.get('parsed') and x.get('action')=='Plant':
             pl[r]+=1;nxt=L[i+1]['s'] if i+1<len(L) else x['s']+80
-            j=bisect.bisect_left(TS[r],min(x['s']+15,nxt-1));res=TR[r][min(j,len(TR[r])-1)][5] or ''
+            j=bisect.bisect_left(TS[r],nxt-1);res=TR[r][min(j,len(TR[r])-1)][5] or ''
             if res.startswith('PlantSuccess'):
                 ok[r]+=1
                 try:pos.append((r,float(x['d']['position'][0]),float(x['d']['position'][2])))

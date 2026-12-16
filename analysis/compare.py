@@ -1,4 +1,6 @@
 """L. Planned comparisons 1-3 (and outcome e of 2). Plan fixed 12th Nov 2026 before running."""
+# Corrected 16th Dec 2026 (research log note AB): the world's verdict on an action is now read one second before the
+# resident's next turn. It was read 15 s after the request, which for slow models picked up the previous action's verdict.
 import json,pickle,bisect,datetime,ast,math,re,random,collections as C
 B='../run_long1_FINAL_BACKUP/'
 st=pickle.load(open('tracks.pkl','rb'));T0=datetime.datetime.utcfromtimestamp(st['t0']/1000)
@@ -9,7 +11,7 @@ for l in open(B+'turns.jsonl'):
     if isinstance(d,str):
         try:d=ast.literal_eval(d)
         except Exception:d={}
-    turns.append(dict(r=int(x['name'].split()[1]),m=x['label'],s=(datetime.datetime.fromisoformat(x['wall'])-T0).total_seconds(),ok=bool(x.get('parsed')),a=x.get('action'),d=d or {}))
+    turns.append(dict(r=int(x['name'].split()[1]),m=x['label'],s=(datetime.datetime.fromisoformat(x['wall'])-T0).total_seconds(),ok=bool(x.get('parsed')),a=x.get('action'),d=d or {},lat=float(x.get('latency') or 0)))
 M={x['r']:x['m'] for x in turns};RS=range(1,13);by=C.defaultdict(list)
 for i,x in enumerate(turns):x['i']=i;by[x['r']].append(x)
 EP=json.load(open('stuck_out.json'))
@@ -22,7 +24,7 @@ for r in RS:
         x['rej']=None
         if x['ok'] and x['a'] in('Pickup','Place','Dig','Raise','Plant','Fish','Read','Throw'):
             nxt=L[k+1]['s'] if k+1<len(L) else x['s']+80
-            j=bisect.bisect_left(TS[r],min(x['s']+15,nxt-1));res=TR[r][min(j,len(TR[r])-1)][5] or ''
+            j=bisect.bisect_left(TS[r],nxt-1);res=TR[r][min(j,len(TR[r])-1)][5] or ''
             pre={'Pickup':('Pickup',),'Place':('Place',),'Dig':('Dig','FilledPond'),'Raise':('Raise',),'Plant':('Plant',),'Fish':('Fish',),'Read':('Read',),'Throw':('Throw',)}[x['a']]
             if res.startswith(pre) or res=='InvalidAction':x['rej']=('Failed' in res or res=='InvalidAction')
 st2=json.load(open(B+'state.json'))

@@ -1,6 +1,8 @@
 """Gardens and a grove (research log note Y, 16th Dec 2026). Descriptive, post hoc.
 Counts accepted raise, dig, plant and place actions inside fixed boxes, using the world's own verdicts from the
 position record, and counts chat messages that use the word garden. Boxes were drawn after looking at the data."""
+# Corrected 16th Dec 2026 (research log note AB): the world's verdict on an action is now read one second before the
+# resident's next turn. It was read 15 s after the request, which for slow models picked up the previous action's verdict.
 import json,ast,re,pickle,gzip,bisect,datetime,collections as C
 st=pickle.load(gzip.open('../data/position_record/tracks.pkl.gz','rb'));T0=datetime.datetime.utcfromtimestamp(st['t0']/1000)
 TR={int(k.replace('Resident','')):v for k,v in st['tr'].items()};TS={r:[p[0] for p in v] for r,v in TR.items()}
@@ -15,7 +17,7 @@ for l in open('../data/run/turns.jsonl'):
     if x.get('parsed') and x['action']=='Chat' and re.search(r'\bgarden',d.get('content',''),re.I):gard[x['label']]+=1
 def verdict(r,i):
     L=by[r];s=L[i][0];nxt=L[i+1][0] if i+1<len(L) else s+80
-    j=bisect.bisect_left(TS[r],min(s+15,nxt-1));return TR[r][min(j,len(TR[r])-1)][5] or ''
+    j=bisect.bisect_left(TS[r],nxt-1);return TR[r][min(j,len(TR[r])-1)][5] or ''
 def box(r,x0,x1,z0,z1):
     c=C.Counter();hrs=[]
     for i,(s,x,d) in enumerate(by[r]):
