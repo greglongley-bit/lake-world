@@ -28,6 +28,7 @@ This is an observational study: the world was set up, left to run, and described
 | Folder | Contents |
 |---|---|
 | `data/run/` | The run itself: every turn (`turns.jsonl`), the event stream (`events.jsonl`), each resident's memory at the end (`state.json`), the run log, the world's object definitions and the final saved state of the world (`snap.json`, with session tokens removed). |
+| `data/position_record/` | The second-by-second position record, in five pieces, and the positions extracted from it. |
 | `data/readable/` | The full chat transcript and each resident's notebook as plain text. |
 | `data/judges/` | The prompts given to the two AI judges (Grok 4.7 and Mistral Large 4) and every answer they returned, for the activity labels (`judge_out/`) and the play signs (`play_out/`). |
 | `data/human_checks/` | The samples drawn for the human checks, the text shown to the human labeller, the keys that link sample items back to the run, and the human activity labels. |
@@ -38,7 +39,7 @@ This is an observational study: the world was set up, left to run, and described
 
 ## The position record
 
-The second-by-second record of where every resident and object was (`world_history.bin`, about 379 MB) is too large for the repository. It is published on this repository's Releases page, together with the positions extracted from it (`tracks.pkl`). If it is not there yet, it is available from the author on request.
+The second-by-second record of where every resident and object was (`world_history.bin`, about 379 MB) is over GitHub's limit for a single file, so it is stored in five pieces in `data/position_record/`, together with the positions extracted from it (`tracks.pkl.gz`). The README in that folder explains how to put the pieces back together.
 
 ## Things to know before reusing this
 
