@@ -38,7 +38,7 @@ This is an observational study: the world was set up, left to run, and described
 
 ## The position record
 
-The second-by-second record of where every resident and object was (`world_history.bin`, about 379 MB) is too large for the repository. It is attached to this repository's Releases page, together with the positions extracted from it (`tracks.pkl`).
+The second-by-second record of where every resident and object was (`world_history.bin`, about 379 MB) is too large for the repository. It is published on this repository's Releases page, together with the positions extracted from it (`tracks.pkl`). If it is not there yet, it is available from the author on request.
 
 ## Things to know before reusing this
 
