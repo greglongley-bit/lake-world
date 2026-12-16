@@ -33,6 +33,7 @@ This is an observational study: the world was set up, left to run, and described
 | `data/judges/` | The prompts given to the two AI judges (Grok 4.7 and Mistral Large 4) and every answer they returned, for the activity labels (`judge_out/`) and the play signs (`play_out/`). |
 | `data/human_checks/` | The samples drawn for the human checks, the text shown to the human labeller, the keys that link sample items back to the run, and the human activity labels. |
 | `analysis/` | The analysis scripts and their saved outputs. The research log says which script produced which result. |
+| `figures/` | The charts and screenshots used in the paper. The charts are drawn by `analysis/make_figures.py`; the screenshots are from the public replay. |
 | `run_code/` | The programs that ran the residents, served the public page and kept it running. |
 | `world/` | The island's world script and viewer files. See "Third-party material" below. |
 | `docs/` | The research log. |
