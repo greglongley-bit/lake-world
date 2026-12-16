@@ -8,8 +8,15 @@ def parts(P):
     rc=C.Counter(r for r,a in P);ac=C.Counter(a for r,a in P);j=C.Counter(P);n=len(P)
     I=sum(v/n*math.log2((v/n)/((rc[r]/n)*(ac[a]/n))) for (r,a),v in j.items())
     return I,H(ac),H(rc)
-for lab,drop in(('all actions',()),('without walking',('MoveTo',))):
-    P=[(x['name'],x['action']) for x in T if x.get('parsed') and x.get('action') and x['action']!='semantic_memory' and x['action'] not in drop]
+# Free (not stuck) turns, added 16th December 2026: uses the corrected stuck episodes in stuck_out.json
+import pickle,datetime
+_st=pickle.load(open('tracks.pkl','rb'));_T0=datetime.datetime.utcfromtimestamp(_st['t0']/1000)
+_EP=json.load(open('stuck_out.json'))
+def free(x):
+    s=(datetime.datetime.fromisoformat(x['wall'])-_T0).total_seconds()
+    return not any(a<=s<b for a,b,*_ in _EP[x['name'].split()[1]])
+for lab,drop,only_free in(('all actions',(),False),('without walking',('MoveTo',),False),('FREE turns, all actions',(),True),('FREE turns, without walking',('MoveTo',),True)):
+    P=[(x['name'],x['action']) for x in T if x.get('parsed') and x.get('action') and x['action']!='semantic_memory' and x['action'] not in drop and (not only_free or free(x))]
     I,Ht,Hi=parts(P)
     obs=(I/Ht,I/Hi,I/math.sqrt(Ht*Hi))
     rng=random.Random(1);rs=[r for r,a in P];as_=[a for r,a in P];mx=[0,0,0]

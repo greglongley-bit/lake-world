@@ -129,7 +129,7 @@ def fig_timelines():
     ax.set_yticks(ys)
     ax.set_yticklabels([MODEL[r] for r in ORDER])
     ax.invert_yaxis()
-    ax.set_xlim(0, 30.1)
+    ax.set_xlim(0, 30.3)
     ax.set_xticks(range(0, 31, 5))
     ax.set_xlabel("Hours into the run")
     clean(ax)
@@ -173,7 +173,7 @@ def fig_pairs():
 def fig_stuck():
     own, flat = C.Counter(), C.Counter()
     for r, a, b, cl, *_ in json.load(open(ROOT / "analysis/stuck_class_out.json")):
-        (own if "raised by itself" in cl else flat)[r] += (b - a) / 3600
+        (own if cl.startswith("own tile") else flat)[r] += (b - a) / 3600
     order = sorted(range(1, 13), key=lambda r: -(own[r] + flat[r]))
     fig, ax = plt.subplots(figsize=(7.2, 3.9))
     for i, r in enumerate(order):
@@ -186,10 +186,10 @@ def fig_stuck():
     ax.invert_yaxis()
     ax.set_xlim(0, 31.5)
     ax.set_xticks(range(0, 31, 5))
-    ax.set_xlabel("Hours stuck, out of 30")
+    ax.set_xlabel("Hours stuck, out of 30.2 on the clock")
     clean(ax)
-    fig.legend(handles=[Patch(facecolor="#257de0", label="In ground the resident had raised itself"),
-                        Patch(facecolor="#f47230", label="On flat ground, cause not explained")],
+    fig.legend(handles=[Patch(facecolor="#257de0", label="In a ground tile that had been raised"),
+                        Patch(facecolor="#f47230", label="On ground that was never raised")],
                loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.09), handlelength=1.2)
     fig.savefig(OUT / "fig_stuck_time.png")
     plt.close(fig)
@@ -256,7 +256,7 @@ def fig_tv():
     ax.set_yticks([1, 0])
     ax.set_yticklabels(["Place action near\nthe television stand", "Television screen\ncomes on"])
     ax.set_ylim(-0.7, 1.95)
-    ax.set_xlim(0, 30.1)
+    ax.set_xlim(0, 30.3)
     ax.set_xticks(range(0, 31, 5))
     ax.set_xlabel("Hours into the run")
     clean(ax)

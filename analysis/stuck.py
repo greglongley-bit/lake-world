@@ -1,4 +1,4 @@
-"""K. Stuck residents. Rule fixed in the analysis plan (12th Nov 2026) before running."""
+"""K. Stuck residents. Rule written in the analysis plan on 12th Nov 2026; code corrected 16th Dec 2026 to match it."""
 import json,pickle,bisect,math,datetime,ast,re,collections as C
 B='../run_long1_FINAL_BACKUP/'
 st=pickle.load(open('tracks.pkl','rb'));T0=datetime.datetime.utcfromtimestamp(st['t0']/1000)
@@ -18,27 +18,43 @@ def xz(d):
     except Exception:return None
 clock=lambda s:(T0+datetime.timedelta(seconds=s)).strftime('%a %H:%M')
 st2=json.load(open(B+'state.json'))
-EP={}
+# Corrected 16th December 2026 (research log note X). The first version collected everything within 3 units of the
+# first point and then threw the whole stretch away if any point was more than 1.5 units from that first point, which
+# is stricter than the written rule and missed long episodes. This version applies the rule as written: a stretch of
+# at least 10 minutes within 1.5 units of one spot, with at least three walk commands aimed more than 3 units away.
+END=max(x['s'] for x in turns)          # last turn of the run; the position record runs a few minutes longer
+def far_walks(r,s0,s1,ax,az):
+    return [x['s'] for x in by[r] if s0<=x['s']<s1 and x['ok'] and x['a']=='MoveTo' and xz(x['d']) and math.hypot(xz(x['d'])[0]-ax,xz(x['d'])[1]-az)>3]
+EP={};STRICT={}
 for r in range(1,13):
-    P=TR[r];eps=[];i=0;n=len(P)
+    P=[p for p in TR[r] if p[0]<=END];eps=[];i=0;n=len(P);strict=0.0
     while i<n:
-        ax,az=P[i][1],P[i][2];j=i
-        while j<n and (P[j][1]-ax)**2+(P[j][2]-az)**2<=9:j+=1   # leaves when >3 units from the spot
-        # require staying within 1.5 units for the stretch
-        k=i
-        while k<j and (P[k][1]-ax)**2+(P[k][2]-az)**2<=2.25:k+=1
-        s0,s1=P[i][0],P[min(j,n-1)][0]
-        if k==j and s1-s0>=600:
-            w=[x for x in by[r] if s0<=x['s']<s1 and x['ok'] and x['a']=='MoveTo' and xz(x['d']) and math.hypot(xz(x['d'])[0]-ax,xz(x['d'])[1]-az)>3]
-            if len(w)>=3:eps.append((s0,s1,ax,az,P[i][3],len(w)))
-        i=j if j>i else i+1
-    EP[r]=eps
+        ax,az=P[i][1],P[i][2];k=i
+        while k<n and (P[k][1]-ax)**2+(P[k][2]-az)**2<=2.25:k+=1
+        s0,s1=P[i][0],P[min(k,n-1)][0]
+        if s1-s0>=600:
+            w=far_walks(r,s0,s1,ax,az)
+            if len(w)>=3:
+                eps.append((s0,s1,ax,az,P[i][3],len(w)))
+                # stricter check (added afterwards): count an hour of the stretch only if it holds 3 or more such walk commands
+                t=s0
+                while t<s1:
+                    u=min(t+3600,s1)
+                    if sum(1 for q in w if t<=q<u)>=3:strict+=u-t
+                    t=u
+            i=k
+        else:i+=1
+    EP[r]=eps;STRICT[r]=strict
+WALL=END
+print('Wall-clock length of run (hours):',round(WALL/3600,2))
+print('Stricter check, hours stuck per resident:',{M[r]:round(STRICT[r]/3600,1) for r in range(1,13)},'total',round(sum(STRICT.values())/3600,1))
+json.dump({'wall_hours':WALL/3600,'strict_hours':{r:STRICT[r]/3600 for r in STRICT}},open('stuck_strict_out.json','w'))
 print('res model | episodes | total stuck h | % of run | longest h | where (x,z) height | when')
 for r in range(1,13):
     e=EP[r];tot=sum(b-a for a,b,*_ in e)
     if e:
         L=max(e,key=lambda v:v[1]-v[0])
-        print('%2d %-22s %2d | %5.1f | %3.0f%% | %5.1f | (%.0f,%.0f) h=%.1f | %s to %s'%(r,M[r],len(e),tot/3600,100*tot/108000,(L[1]-L[0])/3600,L[2],L[3],L[4],clock(L[0]),clock(L[1])))
+        print('%2d %-22s %2d | %5.1f | %3.0f%% | %5.1f | (%.0f,%.0f) h=%.1f | %s to %s'%(r,M[r],len(e),tot/3600,100*tot/WALL,(L[1]-L[0])/3600,L[2],L[3],L[4],clock(L[0]),clock(L[1])))
     else:print('%2d %-22s  0'%(r,M[r]))
 print('\nLong episodes (1 hour or more) in detail')
 for r in range(1,13):
