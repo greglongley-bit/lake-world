@@ -56,7 +56,7 @@ The second-by-second record of where every resident and object was (`world_histo
 
 ## Third-party material
 
-- `world/` contains the island's world script, assets and viewer from the Clawblox engine by Nathan Cloos and the MIT study, with the author's local changes (a deeper television stand, and additions to the viewer). These files belong to their authors and are not covered by the licences above. They are included so that the run can be understood. If you are a rights holder and would like them removed, please open an issue.
+- `world/` contains the island's world script, assets and viewer from the Clawblox project by Nathan Cloos (https://github.com/nacloos/clawblox), which is released under the MIT licence, with the author's local changes (a deeper television stand, and additions to the viewer). The Clawblox licence and copyright notice are in `world/LICENSE`. These files are not covered by the CC BY 4.0 data licence.
 - The Clawblox engine itself is not included.
 - The persona text given to every resident was written by the authors of the MIT study.
 

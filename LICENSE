@@ -21,4 +21,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 This licence applies to the code in the analysis/ and run_code/ folders.
-It does not apply to the world/ folder (see README.md, "Third-party material").
+The world/ folder has its own licence file (world/LICENSE).
